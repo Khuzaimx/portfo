@@ -1,0 +1,250 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenDeploy | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../world-logs.html">World Logs</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>OpenDeploy Platform</h1>
+                        <p class="hero-description"
+                            style="color: var(--text-secondary); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [Docker] [Wildcard DNS] [Build Pipelines]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="fade-up" style="margin-bottom: 3rem;">
+                <img src="../static/img/opendeploy_arch.png" alt="Deployment Architecture"
+                    style="width: 100%; border-radius: 8px; border: 1px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            </div>
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>The Build Pipeline</h2>
+                    <div class="card">
+                        <p>
+                            A self-hosted PaaS that mimics Vercel. When a user pushes to Git, a webhook triggers a
+                            <strong>containerized build agent</strong>.
+                        </p>
+                        <br>
+                        <p>
+                            The agent clones the repo, detects the framework (Next.js, React, Node), builds the static
+                            assets, and uploads them to S3 with a unique Content-Hash ID.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Request Routing</h2>
+                    <div class="card">
+                        <p>
+                            <strong>Wildcard DNS (*.opendeploy.com)</strong> points to a custom reverse proxy.
+                        </p>
+                        <br>
+                        <p>
+                            The proxy extracts the subdomain, queries Redis for the associated build ID, and streams the
+                            correct assets from S3 directly to the user's browser with <strong>
+                                < 50ms latency</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Infrastructure Deep Dive</h2>
+
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>Isolation</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Builds run in ephemeral Firecracker microVMs to prevent multi-tenant interference or secrets
+                        leakage.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>Edge Caching</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Global CDN layer caches static assets at the edge. S3 serves as the origin only on cache misses.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Log Streaming</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Real-time build logs are piped via WebSockets to the user dashboard using a Pub/Sub model.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenDeploy | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../world-logs.html">World Logs</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>OpenDeploy Platform</h1>
+                        <p class="hero-description"
+                            style="color: var(--text-secondary); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [Docker] [Wildcard DNS] [Build Pipelines]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="fade-up" style="margin-bottom: 3rem;">
+                <img src="../static/img/opendeploy_arch.png" alt="Deployment Architecture"
+                    style="width: 100%; border-radius: 8px; border: 1px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            </div>
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>The Build Pipeline</h2>
+                    <div class="card">
+                        <p>
+                            A self-hosted PaaS that mimics Vercel. When a user pushes to Git, a webhook triggers a
+                            <strong>containerized build agent</strong>.
+                        </p>
+                        <br>
+                        <p>
+                            The agent clones the repo, detects the framework (Next.js, React, Node), builds the static
+                            assets, and uploads them to S3 with a unique Content-Hash ID.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Request Routing</h2>
+                    <div class="card">
+                        <p>
+                            <strong>Wildcard DNS (*.opendeploy.com)</strong> points to a custom reverse proxy.
+                        </p>
+                        <br>
+                        <p>
+                            The proxy extracts the subdomain, queries Redis for the associated build ID, and streams the
+                            correct assets from S3 directly to the user's browser with <strong>
+                                < 50ms latency</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Infrastructure Deep Dive</h2>
+
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>Isolation</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Builds run in ephemeral Firecracker microVMs to prevent multi-tenant interference or secrets
+                        leakage.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>Edge Caching</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Global CDN layer caches static assets at the edge. S3 serves as the origin only on cache misses.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Log Streaming</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Real-time build logs are piped via WebSockets to the user dashboard using a Pub/Sub model.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+>>>>>>> 0f444ab90fae0033ab2d055c8c489656155cbe4a
+</html>

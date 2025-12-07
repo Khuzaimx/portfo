@@ -1,0 +1,498 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure PasteBin | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+    <style>
+        .crypto-terminal {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #ccc;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .crypto-step {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .crypto-step.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-label {
+            color: var(--accent-cyan);
+            min-width: 100px;
+            font-weight: bold;
+        }
+
+        .step-val {
+            word-break: break-all;
+            color: #888;
+        }
+
+        .key-highlight {
+            color: #ffcc00;
+        }
+
+        .enc-highlight {
+            color: #ff3333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../world-logs.html">World Logs</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Secure PasteBin</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [AES-256-GCM] [Web Crypto API] [Zero Knowledge]
+                        </p>
+                        <p class="dim" style="max-width: 600px; margin-top: 1rem;">
+                            A "Burn on Read" text sharing service where the server never sees the plaintext. Encryption
+                            happens entirely in the browser using the Web Crypto API, and the decryption key resides
+                            only in the URL fragment.
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>Zero-Knowledge Architecture</h2>
+                    <div class="card">
+                        <p>
+                            Most "secure" pastebins generate the key on the server. We don't.
+                        </p>
+                        <br>
+                        <p>
+                            When you click "Create Paste":
+                        <ol style="margin-left: 1.5rem; margin-top: 1rem; color: #888;">
+                            <li style="margin-bottom: 0.5rem;">Browser generates a random <strong>256-bit Key</strong>.
+                            </li>
+                            <li style="margin-bottom: 0.5rem;">Browser encrypts text with <strong>AES-GCM</strong>.</li>
+                            <li style="margin-bottom: 0.5rem;">Browser sends <em>only</em> the Ciphertext to the server.
+                            </li>
+                            <li style="margin-bottom: 0.5rem;">URL is created:
+                                <code>/paste#<span style="color:var(--accent-cyan)">KEY</span></code>
+                            </li>
+                        </ol>
+                        </p>
+                        <br>
+                        <p>
+                            Because the hash fragment (<code>#KEY</code>) is never sent to the server in HTTP requests,
+                            <strong>we physically cannot decrypt your data.</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Live Encryption Demo</h2>
+                    <div class="crypto-terminal" id="demo-terminal">
+                        <div style="position:absolute; top: 10px; right: 10px; font-size: 0.7rem; color: #444;">
+                            DEMO_MODE</div>
+                        <!-- Steps injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Security Features</h2>
+
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>Burn On Read</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        The database entry has a <code>view_count</code> column. As soon as the API serves the
+                        ciphertext once, a database trigger or atomic transaction increments the counter and deletes the
+                        row immediately.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>AES-GCM Authenticated</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        We use Galois/Counter Mode (GCM) not just for confidentiality, but for integrity. If the
+                        ciphertext is tampered with on the server, the decryption tag validation will fail in the
+                        browser.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>No External JS</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        To preventing XSS or supply chain attacks, the app has zero external dependencies (no trackers,
+                        no fonts, no CDN libs). The strict Content-Security-Policy (CSP) blocks everything else.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+    <script>
+        const term = document.getElementById('demo-terminal');
+        const text = "Super secret password: incorrect-staple-battery";
+
+        async function runDemo() {
+            term.innerHTML = '<div style="position:absolute; top: 10px; right: 10px; font-size: 0.7rem; color: #444;">DEMO_MODE</div>';
+
+            // Step 1: Plaintext
+            await addStep('INPUT', `"${text}"`, 0);
+            await wait(800);
+
+            // Step 2: Generate Key
+            const key = Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+            await addStep('GEN_KEY', `<span class="key-highlight">${key}</span> (Client Side Only)`, 0);
+            await wait(800);
+
+            // Step 3: IV
+            const iv = Array.from({ length: 12 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+            await addStep('GEN_IV', `${iv}`, 0);
+            await wait(800);
+
+            // Step 4: Encrypting animation
+            const encStep = document.createElement('div');
+            encStep.className = 'crypto-step active';
+            encStep.innerHTML = `<div class="step-label">ENCRYPT</div><div class="step-val" id="enc-val">...</div>`;
+            term.appendChild(encStep);
+
+            let scrambled = "";
+            for (let i = 0; i < 20; i++) {
+                scrambled = Array.from({ length: 64 }, () => Math.floor(Math.random() * 36).toString(36)).join('');
+                document.getElementById('enc-val').innerText = scrambled;
+                await wait(50);
+            }
+            encStep.remove();
+
+            // Step 5: Ciphertext
+            const finalCipher = Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+            await addStep('OUTPUT', `<span class="enc-highlight">${finalCipher}</span>`, 0);
+            await wait(800);
+
+            // Step 6: Server
+            await addStep('UPLOAD', `POST /api/v1/paste { "data": "${finalCipher.substring(0, 10)}..." }`, 0);
+
+            await wait(3000);
+            runDemo();
+        }
+
+        async function addStep(label, val, delay) {
+            const div = document.createElement('div');
+            div.className = 'crypto-step';
+            div.innerHTML = `<div class="step-label">${label}</div><div class="step-val">${val}</div>`;
+            term.appendChild(div);
+            // Trigger reflow
+            void div.offsetWidth;
+            div.classList.add('active');
+        }
+
+        function wait(ms) {
+            return new Promise(r => setTimeout(r, ms));
+        }
+
+        runDemo();
+    </script>
+</body>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure PasteBin | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+    <style>
+        .crypto-terminal {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #ccc;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .crypto-step {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .crypto-step.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-label {
+            color: var(--accent-cyan);
+            min-width: 100px;
+            font-weight: bold;
+        }
+
+        .step-val {
+            word-break: break-all;
+            color: #888;
+        }
+
+        .key-highlight {
+            color: #ffcc00;
+        }
+
+        .enc-highlight {
+            color: #ff3333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../world-logs.html">World Logs</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Secure PasteBin</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [AES-256-GCM] [Web Crypto API] [Zero Knowledge]
+                        </p>
+                        <p class="dim" style="max-width: 600px; margin-top: 1rem;">
+                            A "Burn on Read" text sharing service where the server never sees the plaintext. Encryption
+                            happens entirely in the browser using the Web Crypto API, and the decryption key resides
+                            only in the URL fragment.
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>Zero-Knowledge Architecture</h2>
+                    <div class="card">
+                        <p>
+                            Most "secure" pastebins generate the key on the server. We don't.
+                        </p>
+                        <br>
+                        <p>
+                            When you click "Create Paste":
+                        <ol style="margin-left: 1.5rem; margin-top: 1rem; color: #888;">
+                            <li style="margin-bottom: 0.5rem;">Browser generates a random <strong>256-bit Key</strong>.
+                            </li>
+                            <li style="margin-bottom: 0.5rem;">Browser encrypts text with <strong>AES-GCM</strong>.</li>
+                            <li style="margin-bottom: 0.5rem;">Browser sends <em>only</em> the Ciphertext to the server.
+                            </li>
+                            <li style="margin-bottom: 0.5rem;">URL is created:
+                                <code>/paste#<span style="color:var(--accent-cyan)">KEY</span></code>
+                            </li>
+                        </ol>
+                        </p>
+                        <br>
+                        <p>
+                            Because the hash fragment (<code>#KEY</code>) is never sent to the server in HTTP requests,
+                            <strong>we physically cannot decrypt your data.</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Live Encryption Demo</h2>
+                    <div class="crypto-terminal" id="demo-terminal">
+                        <div style="position:absolute; top: 10px; right: 10px; font-size: 0.7rem; color: #444;">
+                            DEMO_MODE</div>
+                        <!-- Steps injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Security Features</h2>
+
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>Burn On Read</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        The database entry has a <code>view_count</code> column. As soon as the API serves the
+                        ciphertext once, a database trigger or atomic transaction increments the counter and deletes the
+                        row immediately.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>AES-GCM Authenticated</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        We use Galois/Counter Mode (GCM) not just for confidentiality, but for integrity. If the
+                        ciphertext is tampered with on the server, the decryption tag validation will fail in the
+                        browser.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>No External JS</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        To preventing XSS or supply chain attacks, the app has zero external dependencies (no trackers,
+                        no fonts, no CDN libs). The strict Content-Security-Policy (CSP) blocks everything else.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+    <script>
+        const term = document.getElementById('demo-terminal');
+        const text = "Super secret password: incorrect-staple-battery";
+
+        async function runDemo() {
+            term.innerHTML = '<div style="position:absolute; top: 10px; right: 10px; font-size: 0.7rem; color: #444;">DEMO_MODE</div>';
+
+            // Step 1: Plaintext
+            await addStep('INPUT', `"${text}"`, 0);
+            await wait(800);
+
+            // Step 2: Generate Key
+            const key = Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+            await addStep('GEN_KEY', `<span class="key-highlight">${key}</span> (Client Side Only)`, 0);
+            await wait(800);
+
+            // Step 3: IV
+            const iv = Array.from({ length: 12 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+            await addStep('GEN_IV', `${iv}`, 0);
+            await wait(800);
+
+            // Step 4: Encrypting animation
+            const encStep = document.createElement('div');
+            encStep.className = 'crypto-step active';
+            encStep.innerHTML = `<div class="step-label">ENCRYPT</div><div class="step-val" id="enc-val">...</div>`;
+            term.appendChild(encStep);
+
+            let scrambled = "";
+            for (let i = 0; i < 20; i++) {
+                scrambled = Array.from({ length: 64 }, () => Math.floor(Math.random() * 36).toString(36)).join('');
+                document.getElementById('enc-val').innerText = scrambled;
+                await wait(50);
+            }
+            encStep.remove();
+
+            // Step 5: Ciphertext
+            const finalCipher = Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+            await addStep('OUTPUT', `<span class="enc-highlight">${finalCipher}</span>`, 0);
+            await wait(800);
+
+            // Step 6: Server
+            await addStep('UPLOAD', `POST /api/v1/paste { "data": "${finalCipher.substring(0, 10)}..." }`, 0);
+
+            await wait(3000);
+            runDemo();
+        }
+
+        async function addStep(label, val, delay) {
+            const div = document.createElement('div');
+            div.className = 'crypto-step';
+            div.innerHTML = `<div class="step-label">${label}</div><div class="step-val">${val}</div>`;
+            term.appendChild(div);
+            // Trigger reflow
+            void div.offsetWidth;
+            div.classList.add('active');
+        }
+
+        function wait(ms) {
+            return new Promise(r => setTimeout(r, ms));
+        }
+
+        runDemo();
+    </script>
+</body>
+
+>>>>>>> 0f444ab90fae0033ab2d055c8c489656155cbe4a
+</html>

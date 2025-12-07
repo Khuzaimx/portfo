@@ -1,0 +1,390 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Sniffer | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../world-logs.html">World Logs</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>HTTP Packet Analyzer</h1>
+                        <p class="hero-description"
+                            style="color: var(--text-secondary); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [C++20] [Qt 6] [Libpcap] [JSON]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="fade-up" style="margin-bottom: 3rem;">
+                <img src="../static/img/qt_analyzer.png" alt="Qt Packet Analyzer Dashboard"
+                    style="width: 100%; border-radius: 8px; border: 1px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            </div>
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>Core Engine</h2>
+                    <div class="card">
+                        <p>
+                            Built on <strong>libpcap</strong> for raw socket capture. The engine uses a zero-copy ring
+                            buffer to handle gigabit speeds without dropping packets.
+                        </p>
+                        <br>
+                        <p>
+                            Custom <strong>C++ Parsers</strong> reconstruct TCP streams and extract HTTP headers,
+                            methods (GET/POST), and payloads in real-time.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Qt Interface</h2>
+                    <div class="card">
+                        <p>
+                            <strong>Qt Quick / QML</strong> frontend for hardware-accelerated rendering.
+                        </p>
+                        <br>
+                        <p>
+                            Features include a live waterfall timeline of request latency, hex viewer for raw packet
+                            inspection, and filter expressions (e.g., `http.method == "POST"`).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Performance Engineering</h2>
+            <div class="grid grid-2">
+                <div class="card fade-up">
+                    <h3>Lock-Free Ring Buffer</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        To handle <strong>10Gbps</strong> link saturation, the capture engine utilizes a custom
+                        single-producer, single-consumer (SPSC) lock-free ring buffer.
+                    </p>
+                    <ul
+                        style="margin-top: 1rem; padding-left: 1.2rem; color: var(--text-secondary); list-style-type: square;">
+                        <li>Zero context switching overhead.</li>
+                        <li>Atomic `std::atomic_thread_fence` for memory ordering.</li>
+                        <li>Cache-aligned structs to prevent false sharing.</li>
+                    </ul>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <pre
+                        style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.8rem;"><code style="font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">
+// Atomic Ring Buffer (SPSC)
+template <typename T, size_t Size>
+class RingBuffer {
+    std::atomic<size_t> head_{0};
+    std::atomic<size_t> tail_{0};
+    T data_[Size];
+public:
+    bool push(const T& item) {
+        size_t h = head_.load(std::memory_order_relaxed);
+        size_t next_h = (h + 1) % Size;
+        if (next_h == tail_.load(std::memory_order_acquire)) 
+            return false; // Full
+        data_[h] = item;
+        head_.store(next_h, std::memory_order_release);
+        return true;
+    }
+};
+</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="fade-up">Protocol Deep Dive</h2>
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>TLS Fingerprinting (JA3)</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Passively identifies client applications (e.g., cURL vs Chrome vs Malware) by hashing the TLS
+                        `ClientHello` packet fields (Cipher Suites, Extensions, Elliptic Curves).
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>TCP Stream Reassembly</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Implements a finite state machine (FSM) to track TCP sequence numbers. Handles out-of-order
+                        packets and retransmissions to reconstruct the perfect byte stream.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Auto-Decompression</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Detects `Content-Encoding: gzip/brotli` headers and pipes the payload through `zlib` for
+                        transparent inspection of compressed HTTP bodies.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Additional Features</h2>
+
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>JSON Export</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Serialize captured sessions to JSON for analysis in other tools or archiving.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>Reassembly</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Automatic TCP stream reassembly to view full HTTP response bodies (HTML, Images, JSON).
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Filters</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        BPF (Berkeley Packet Filter) support for capturing only specific traffic sources.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Sniffer | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../world-logs.html">World Logs</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>HTTP Packet Analyzer</h1>
+                        <p class="hero-description"
+                            style="color: var(--text-secondary); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [C++20] [Qt 6] [Libpcap] [JSON]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="fade-up" style="margin-bottom: 3rem;">
+                <img src="../static/img/qt_analyzer.png" alt="Qt Packet Analyzer Dashboard"
+                    style="width: 100%; border-radius: 8px; border: 1px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            </div>
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>Core Engine</h2>
+                    <div class="card">
+                        <p>
+                            Built on <strong>libpcap</strong> for raw socket capture. The engine uses a zero-copy ring
+                            buffer to handle gigabit speeds without dropping packets.
+                        </p>
+                        <br>
+                        <p>
+                            Custom <strong>C++ Parsers</strong> reconstruct TCP streams and extract HTTP headers,
+                            methods (GET/POST), and payloads in real-time.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Qt Interface</h2>
+                    <div class="card">
+                        <p>
+                            <strong>Qt Quick / QML</strong> frontend for hardware-accelerated rendering.
+                        </p>
+                        <br>
+                        <p>
+                            Features include a live waterfall timeline of request latency, hex viewer for raw packet
+                            inspection, and filter expressions (e.g., `http.method == "POST"`).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Performance Engineering</h2>
+            <div class="grid grid-2">
+                <div class="card fade-up">
+                    <h3>Lock-Free Ring Buffer</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        To handle <strong>10Gbps</strong> link saturation, the capture engine utilizes a custom
+                        single-producer, single-consumer (SPSC) lock-free ring buffer.
+                    </p>
+                    <ul
+                        style="margin-top: 1rem; padding-left: 1.2rem; color: var(--text-secondary); list-style-type: square;">
+                        <li>Zero context switching overhead.</li>
+                        <li>Atomic `std::atomic_thread_fence` for memory ordering.</li>
+                        <li>Cache-aligned structs to prevent false sharing.</li>
+                    </ul>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <pre
+                        style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.8rem;"><code style="font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">
+// Atomic Ring Buffer (SPSC)
+template <typename T, size_t Size>
+class RingBuffer {
+    std::atomic<size_t> head_{0};
+    std::atomic<size_t> tail_{0};
+    T data_[Size];
+public:
+    bool push(const T& item) {
+        size_t h = head_.load(std::memory_order_relaxed);
+        size_t next_h = (h + 1) % Size;
+        if (next_h == tail_.load(std::memory_order_acquire)) 
+            return false; // Full
+        data_[h] = item;
+        head_.store(next_h, std::memory_order_release);
+        return true;
+    }
+};
+</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="fade-up">Protocol Deep Dive</h2>
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>TLS Fingerprinting (JA3)</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Passively identifies client applications (e.g., cURL vs Chrome vs Malware) by hashing the TLS
+                        `ClientHello` packet fields (Cipher Suites, Extensions, Elliptic Curves).
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>TCP Stream Reassembly</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Implements a finite state machine (FSM) to track TCP sequence numbers. Handles out-of-order
+                        packets and retransmissions to reconstruct the perfect byte stream.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Auto-Decompression</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Detects `Content-Encoding: gzip/brotli` headers and pipes the payload through `zlib` for
+                        transparent inspection of compressed HTTP bodies.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Additional Features</h2>
+
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>JSON Export</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Serialize captured sessions to JSON for analysis in other tools or archiving.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>Reassembly</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Automatic TCP stream reassembly to view full HTTP response bodies (HTML, Images, JSON).
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Filters</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        BPF (Berkeley Packet Filter) support for capturing only specific traffic sources.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+>>>>>>> 0f444ab90fae0033ab2d055c8c489656155cbe4a
+</html>

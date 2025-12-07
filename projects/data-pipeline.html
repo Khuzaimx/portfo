@@ -1,0 +1,310 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Data Pipeline | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; left: 30%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Real-Time Data Pipeline</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [Redis] [Websockets] [Postgres]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>System Overview</h2>
+                    <div class="card">
+                        <p>
+                            A financial data processing pipeline designed to handle high-frequency market data.
+                        </p>
+                        <br>
+                        <p>
+                            The system ingests <strong>tick data via Websockets</strong>, buffers it in Redis Streams
+                            for low-latency access, and asynchronously batches it into PostgreSQL for analytical queries
+                            (OLAP).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Data Flow</h2>
+                    <div class="card mono" style="font-size: 0.85rem; line-height: 1.4; white-space: pre-wrap;">
+                        [Market Data Source]
+                        | (WSS)
+                        v
+                        [Ingestion Service] (Node.js/Fastify)
+                        |
+                        v
+                        [Redis Streams] <--- (Consumer Group A: Dashboards) | v [Processing Workers] (Python/Django) |
+                            +---> [TimescaleDB] (Historical Analysis)
+                            |
+                            +---> [Alerting Engine] (Threshold Triggers)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Implementation Details</h2>
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h3>Redis Streams as Buffer</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Redis Streams acts as the central nervous system. It provides a persistent, append-only log that
+                        allows multiple consumer groups to process the same data at different speeds.
+                    </p>
+                </div>
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h3>Postgres for OLAP</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Used TimescaleDB extension to handle time-series data. Continuous aggregates are configured to
+                        pre-calculate 1-minute and 1-hour OHLC bars.
+                    </p>
+                </div>
+            </div>
+
+            <div class="fade-up" style="margin-top: 3rem;">
+                <h3>TimescaleDB View Definition</h3>
+                <div class="card mono"
+                    style="margin-top: 1rem; padding: 1.5rem; background: #000; border: 1px solid #333; overflow-x: auto;">
+                    CREATE MATERIALIZED VIEW price_1min_candles
+                    WITH (timescaledb.continuous) AS
+                    SELECT
+                    time_bucket('1 minute', time) AS bucket,
+                    symbol,
+                    FIRST(price, time) as open,
+                    MAX(price) as high,
+                    MIN(price) as low,
+                    LAST(price, time) as close
+                    FROM raw_ticks
+                    GROUP BY bucket, symbol;
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="fade-up">Metrics</h2>
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3 style="color: var(--accent-cyan)">~100k</h3>
+                    <p class="dim">ticks/sec peak</p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3 style="color: var(--accent-cyan)">
+                        < 50ms</h3>
+                            <p class="dim">End-to-End Latency</p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3 style="color: var(--accent-cyan)">50GB</h3>
+                    <p class="dim">Daily raw data</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Data Pipeline | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; left: 30%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Real-Time Data Pipeline</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [Redis] [Websockets] [Postgres]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>System Overview</h2>
+                    <div class="card">
+                        <p>
+                            A financial data processing pipeline designed to handle high-frequency market data.
+                        </p>
+                        <br>
+                        <p>
+                            The system ingests <strong>tick data via Websockets</strong>, buffers it in Redis Streams
+                            for low-latency access, and asynchronously batches it into PostgreSQL for analytical queries
+                            (OLAP).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Data Flow</h2>
+                    <div class="card mono" style="font-size: 0.85rem; line-height: 1.4; white-space: pre-wrap;">
+                        [Market Data Source]
+                        | (WSS)
+                        v
+                        [Ingestion Service] (Node.js/Fastify)
+                        |
+                        v
+                        [Redis Streams] <--- (Consumer Group A: Dashboards) | v [Processing Workers] (Python/Django) |
+                            +---> [TimescaleDB] (Historical Analysis)
+                            |
+                            +---> [Alerting Engine] (Threshold Triggers)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Implementation Details</h2>
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h3>Redis Streams as Buffer</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Redis Streams acts as the central nervous system. It provides a persistent, append-only log that
+                        allows multiple consumer groups to process the same data at different speeds.
+                    </p>
+                </div>
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h3>Postgres for OLAP</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Used TimescaleDB extension to handle time-series data. Continuous aggregates are configured to
+                        pre-calculate 1-minute and 1-hour OHLC bars.
+                    </p>
+                </div>
+            </div>
+
+            <div class="fade-up" style="margin-top: 3rem;">
+                <h3>TimescaleDB View Definition</h3>
+                <div class="card mono"
+                    style="margin-top: 1rem; padding: 1.5rem; background: #000; border: 1px solid #333; overflow-x: auto;">
+                    CREATE MATERIALIZED VIEW price_1min_candles
+                    WITH (timescaledb.continuous) AS
+                    SELECT
+                    time_bucket('1 minute', time) AS bucket,
+                    symbol,
+                    FIRST(price, time) as open,
+                    MAX(price) as high,
+                    MIN(price) as low,
+                    LAST(price, time) as close
+                    FROM raw_ticks
+                    GROUP BY bucket, symbol;
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="fade-up">Metrics</h2>
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3 style="color: var(--accent-cyan)">~100k</h3>
+                    <p class="dim">ticks/sec peak</p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3 style="color: var(--accent-cyan)">
+                        < 50ms</h3>
+                            <p class="dim">End-to-End Latency</p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3 style="color: var(--accent-cyan)">50GB</h3>
+                    <p class="dim">Daily raw data</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+>>>>>>> 0f444ab90fae0033ab2d055c8c489656155cbe4a
+</html>

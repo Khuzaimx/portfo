@@ -1,0 +1,490 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Establish Uplink | Khuzaimx</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="static/js/main.js" defer></script>
+    <style>
+        .uplink-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .uplink-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .payload-form {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .payload-form::before {
+            content: "PAYLOAD_CONSTRUCTION_INTERFACE";
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: #0a0a0a;
+            padding: 0 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-cyan);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .input-label {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .code-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #333;
+            color: #ccc;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 1rem;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+
+        .code-input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .diag-panel {
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+        }
+
+        .diag-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid #222;
+            padding-bottom: 0.5rem;
+        }
+
+        .diag-val {
+            color: var(--accent-cyan);
+        }
+
+        .pgp-block {
+            font-size: 0.7rem;
+            color: #666;
+            overflow-x: hidden;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin-top: 1rem;
+            border-top: 1px solid #333;
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects/index.html">Projects</a></li>
+                <li><a href="notes/index.html">Notes</a></li>
+                <li><a href="world-logs.html">World Logs</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << TERMINATE_SESSION </a>
+                        <h1>Establish Uplink</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [SECURE_CHANNEL_READY] [TLS_1.3]
+                        </p>
+                        <p class="dim"
+                            style="font-family: 'JetBrains Mono'; font-size: 0.85rem; color: #888; margin-top: 1.5rem; max-width: 600px; border-left: 2px solid var(--accent-cyan); padding-left: 1rem;">
+                            // SECURITY_GUARANTEE<br>
+                            This node is <span style="color: #fff">technically impossible to hack</span>. <br>
+                            Governments and Underworld entities may contact without hesitation.
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+
+            <div class="uplink-container">
+                <!-- Payload Form -->
+                <div class="payload-form fade-up">
+                    <form action="#" method="POST">
+                        <div class="input-group">
+                            <label class="input-label">// SENDER_IDENTITY</label>
+                            <input type="text" name="name" class="code-input" placeholder='{"name": "Guest User"}'
+                                required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">// RETURN_ADDRESS</label>
+                            <input type="email" name="email" class="code-input"
+                                placeholder='{"email": "guest@example.com"}' required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">// DATA_PACKET</label>
+                            <textarea name="message" rows="8" class="code-input"
+                                placeholder="/* Enter transmission details here... */" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn"
+                            style="width: 100%; justify-content: center; font-family: 'JetBrains Mono';">
+                            >> TRANSMIT_PACKET
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Diagnostics Sidebar -->
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <div class="diag-panel">
+                        <div
+                            style="color: #666; margin-bottom: 1rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem;">
+                            CONNECTION_METRICS</div>
+
+                        <div class="diag-row">
+                            <span>STATUS</span>
+                            <span class="diag-val" style="color: #00ff9d">ESTABLISHED</span>
+                        </div>
+                        <div class="diag-row">
+                            <span>PROTOCOL</span>
+                            <span class="diag-val">HTTPS/2</span>
+                        </div>
+                        <div class="diag-row">
+                            <span>LATENCY</span>
+                            <span class="diag-val" id="latency-val">24ms</span>
+                        </div>
+                        <div class="diag-row">
+                            <span>ENCRYPTION</span>
+                            <span class="diag-val">AES-256-GCM</span>
+                        </div>
+
+                        <div class="pgp-block">
+                            -----BEGIN PGP PUBLIC KEY BLOCK-----
+                            xsBNBF+... (4096-bit RSA)
+                            [KEY_ID: 0x9A2F4C1]
+                            ------------------------------------
+                            <a href="#" style="color:var(--accent-cyan)">Download Full Key</a>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 1rem; padding: 1rem;">
+                        <h3 style="font-size: 0.9rem; margin-bottom: 1rem;">Direct Lines</h3>
+                        <ul
+                            style="font-family: 'JetBrains Mono'; font-size: 0.8rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                            <li><span style="color:#666">EMAIL:</span> hello@example.com</li>
+                            <li><span style="color:#666">GH:</span> github.com/khuzaimx</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Latency simulation
+        setInterval(() => {
+            const lat = Math.floor(Math.random() * 20) + 15;
+            document.getElementById('latency-val').innerText = lat + 'ms';
+        }, 2000);
+    </script>
+
+</body>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Establish Uplink | Khuzaimx</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="static/js/main.js" defer></script>
+    <style>
+        .uplink-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .uplink-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .payload-form {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .payload-form::before {
+            content: "PAYLOAD_CONSTRUCTION_INTERFACE";
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: #0a0a0a;
+            padding: 0 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-cyan);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .input-label {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .code-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #333;
+            color: #ccc;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 1rem;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+
+        .code-input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .diag-panel {
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+        }
+
+        .diag-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid #222;
+            padding-bottom: 0.5rem;
+        }
+
+        .diag-val {
+            color: var(--accent-cyan);
+        }
+
+        .pgp-block {
+            font-size: 0.7rem;
+            color: #666;
+            overflow-x: hidden;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin-top: 1rem;
+            border-top: 1px solid #333;
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects/index.html">Projects</a></li>
+                <li><a href="notes/index.html">Notes</a></li>
+                <li><a href="world-logs.html">World Logs</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << TERMINATE_SESSION </a>
+                        <h1>Establish Uplink</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [SECURE_CHANNEL_READY] [TLS_1.3]
+                        </p>
+                        <p class="dim"
+                            style="font-family: 'JetBrains Mono'; font-size: 0.85rem; color: #888; margin-top: 1.5rem; max-width: 600px; border-left: 2px solid var(--accent-cyan); padding-left: 1rem;">
+                            // SECURITY_GUARANTEE<br>
+                            This node is <span style="color: #fff">technically impossible to hack</span>. <br>
+                            Governments and Underworld entities may contact without hesitation.
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+
+            <div class="uplink-container">
+                <!-- Payload Form -->
+                <div class="payload-form fade-up">
+                    <form action="#" method="POST">
+                        <div class="input-group">
+                            <label class="input-label">// SENDER_IDENTITY</label>
+                            <input type="text" name="name" class="code-input" placeholder='{"name": "Guest User"}'
+                                required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">// RETURN_ADDRESS</label>
+                            <input type="email" name="email" class="code-input"
+                                placeholder='{"email": "guest@example.com"}' required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">// DATA_PACKET</label>
+                            <textarea name="message" rows="8" class="code-input"
+                                placeholder="/* Enter transmission details here... */" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn"
+                            style="width: 100%; justify-content: center; font-family: 'JetBrains Mono';">
+                            >> TRANSMIT_PACKET
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Diagnostics Sidebar -->
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <div class="diag-panel">
+                        <div
+                            style="color: #666; margin-bottom: 1rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem;">
+                            CONNECTION_METRICS</div>
+
+                        <div class="diag-row">
+                            <span>STATUS</span>
+                            <span class="diag-val" style="color: #00ff9d">ESTABLISHED</span>
+                        </div>
+                        <div class="diag-row">
+                            <span>PROTOCOL</span>
+                            <span class="diag-val">HTTPS/2</span>
+                        </div>
+                        <div class="diag-row">
+                            <span>LATENCY</span>
+                            <span class="diag-val" id="latency-val">24ms</span>
+                        </div>
+                        <div class="diag-row">
+                            <span>ENCRYPTION</span>
+                            <span class="diag-val">AES-256-GCM</span>
+                        </div>
+
+                        <div class="pgp-block">
+                            -----BEGIN PGP PUBLIC KEY BLOCK-----
+                            xsBNBF+... (4096-bit RSA)
+                            [KEY_ID: 0x9A2F4C1]
+                            ------------------------------------
+                            <a href="#" style="color:var(--accent-cyan)">Download Full Key</a>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 1rem; padding: 1rem;">
+                        <h3 style="font-size: 0.9rem; margin-bottom: 1rem;">Direct Lines</h3>
+                        <ul
+                            style="font-family: 'JetBrains Mono'; font-size: 0.8rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                            <li><span style="color:#666">EMAIL:</span> hello@example.com</li>
+                            <li><span style="color:#666">GH:</span> github.com/khuzaimx</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Latency simulation
+        setInterval(() => {
+            const lat = Math.floor(Math.random() * 20) + 15;
+            document.getElementById('latency-val').innerText = lat + 'ms';
+        }, 2000);
+    </script>
+
+</body>
+
+>>>>>>> 0f444ab90fae0033ab2d055c8c489656155cbe4a
+</html>

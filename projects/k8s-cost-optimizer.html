@@ -1,0 +1,270 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K8s Cost Optimizer | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../world-logs.html">World Logs</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; right: 20%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Kubernetes Cost Optimizer</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [Go] [FinOps] [Custom Scheduler]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="fade-up" style="margin-bottom: 3rem;">
+                <img src="../static/img/k8s_cost.png" alt="Cost Savings Dashboard"
+                    style="width: 100%; border-radius: 8px; border: 1px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            </div>
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>The Waste Problem</h2>
+                    <div class="card">
+                        <p>
+                            Startups often over-provision Kubernetes clusters by 300% "just to be safe." This results in
+                            massive cloud bills for idle CPU cycles.
+                        </p>
+                        <br>
+                        <p>
+                            This tool is a drop-in <strong>FinOps agent</strong> that analyzes actual usage vs.
+                            requested limits and aggressively rightsizes pods, saving <strong>$50k/month</strong> in
+                            testing environments.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>ROI Dashboard</h2>
+                    <div class="terminal-window" style="height: auto; min-height: 200px; margin-top: 0;">
+                        <div class="terminal-header">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                            <span style="font-size: 0.8rem; color: #666; margin-left: auto;">savings_report.txt</span>
+                        </div>
+                        <div class="terminal-body" style="height: auto; overflow: visible;">
+                            <div class="log-line">MONTH: <span style="color: #fff">DECEMBER 2025</span></div>
+                            <div class="log-line">----------------------------------------</div>
+                            <div class="log-line">PREV SPEND: <span style="color: #ff5f56">$124,500</span></div>
+                            <div class="log-line">NEW SPEND: <span style="color: #27c93f">$74,000</span></div>
+                            <div class="log-line">----------------------------------------</div>
+                            <div class="log-line">SAVINGS: <span
+                                    style="color: var(--accent-cyan); font-weight: bold;">$50,500 (40.5%)</span></div>
+                            <div class="log-line">ACTION: <span style="color: #27c93f">BONUS_UNLOCKED</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">How It Works</h2>
+
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>VPA Recommendation</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Uses Vertical Pod Autoscaler (VPA) in 'Off' mode to gather recommendation data without
+                        disruption.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>Spot Instance Mixer</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Automatically migrates stateless workloads to Spot Instances, handling interruptions gracefully.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Ghost Pod Hunter</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Identifies and kills "zombie" pods that have 0 traffic for >24 hours (dev experiments left
+                        running).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K8s Cost Optimizer | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../world-logs.html">World Logs</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; right: 20%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Kubernetes Cost Optimizer</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [Go] [FinOps] [Custom Scheduler]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="fade-up" style="margin-bottom: 3rem;">
+                <img src="../static/img/k8s_cost.png" alt="Cost Savings Dashboard"
+                    style="width: 100%; border-radius: 8px; border: 1px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            </div>
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>The Waste Problem</h2>
+                    <div class="card">
+                        <p>
+                            Startups often over-provision Kubernetes clusters by 300% "just to be safe." This results in
+                            massive cloud bills for idle CPU cycles.
+                        </p>
+                        <br>
+                        <p>
+                            This tool is a drop-in <strong>FinOps agent</strong> that analyzes actual usage vs.
+                            requested limits and aggressively rightsizes pods, saving <strong>$50k/month</strong> in
+                            testing environments.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>ROI Dashboard</h2>
+                    <div class="terminal-window" style="height: auto; min-height: 200px; margin-top: 0;">
+                        <div class="terminal-header">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                            <span style="font-size: 0.8rem; color: #666; margin-left: auto;">savings_report.txt</span>
+                        </div>
+                        <div class="terminal-body" style="height: auto; overflow: visible;">
+                            <div class="log-line">MONTH: <span style="color: #fff">DECEMBER 2025</span></div>
+                            <div class="log-line">----------------------------------------</div>
+                            <div class="log-line">PREV SPEND: <span style="color: #ff5f56">$124,500</span></div>
+                            <div class="log-line">NEW SPEND: <span style="color: #27c93f">$74,000</span></div>
+                            <div class="log-line">----------------------------------------</div>
+                            <div class="log-line">SAVINGS: <span
+                                    style="color: var(--accent-cyan); font-weight: bold;">$50,500 (40.5%)</span></div>
+                            <div class="log-line">ACTION: <span style="color: #27c93f">BONUS_UNLOCKED</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">How It Works</h2>
+
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>VPA Recommendation</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Uses Vertical Pod Autoscaler (VPA) in 'Off' mode to gather recommendation data without
+                        disruption.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>Spot Instance Mixer</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Automatically migrates stateless workloads to Spot Instances, handling interruptions gracefully.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Ghost Pod Hunter</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Identifies and kills "zombie" pods that have 0 traffic for >24 hours (dev experiments left
+                        running).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+>>>>>>> 0f444ab90fae0033ab2d055c8c489656155cbe4a
+</html>

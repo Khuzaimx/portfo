@@ -1,0 +1,290 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Cloud Orchestrator | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; left: 30%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Multi-Cloud Orchestrator</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [Terraform] [Go] [Cloud Arch]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>Concept</h2>
+                    <div class="card">
+                        <p>
+                            A vendor-agnostic deployment tool that abstracts cloud provider specifics into a unified
+                            YAML specification.
+                        </p>
+                        <br>
+                        <p>
+                            Allows for <strong>"write once, deploy anywhere"</strong> architectures, automatically
+                            mapping generic resource definitions (e.g., "Compute Instance", "Object Store") to
+                            provider-specific implementations (EC2/S3 or GCE/GCS).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Architecture</h2>
+                    <div class="card mono" style="font-size: 0.85rem; line-height: 1.4; white-space: pre-wrap;">
+                        +----------------+ +------------------+ +--------------------+
+                        | User YAML Spec| ---> | Parser / Linter | ---> | Dependency Graph |
+                        +----------------+ +------------------+ | (DAG Resolver) |
+                        +--------------------+
+                        |
+                        v
+                        +----------------+ +------------------+ +--------------------+
+                        | State Manager | <--- | Execution Engine| <--- | Provider Plugins | | (Terraform) | | (Go
+                            Routines) | | (AWS / GCP SDKs) | +----------------+ +------------------+
+                            +--------------------+ </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Key Components</h2>
+
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>Dependency Resolution</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Resources often depend on each other. Implemented a topological sort algorithm to build a
+                        Directed Acyclic Graph (DAG) of resources, ensuring correct provisioning order.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>Self-Healing</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        A background daemon continuously polls the actual cloud state. If drift is detected (e.g., a
+                        firewall rule manually deleted), the orchestrator automatically re-applies the configuration.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Performance</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Using Go's goroutines, hundreds of resources are provisioned in parallel, significantly reducing
+                        deployment time compared to sequential execution.
+                    </p>
+                </div>
+            </div>
+
+            <div class="fade-up" style="margin-top: 3rem;">
+                <h3>Configuration Snippet</h3>
+                <div class="card mono"
+                    style="margin-top: 1rem; padding: 1.5rem; background: #000; border: 1px solid #333; overflow-x: auto;">
+                    deployment:
+                    name: "production-cluster"
+                    provider: "aws"
+                    region: "us-east-1"
+
+                    resources:
+                    - type: "compute"
+                    size: "large"
+                    replicas: 3
+                    network: "vpc-main"
+
+                    - type: "database"
+                    engine: "postgres"
+                    version: "14"
+                    backup: true
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Cloud Orchestrator | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; left: 30%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Multi-Cloud Orchestrator</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [Terraform] [Go] [Cloud Arch]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>Concept</h2>
+                    <div class="card">
+                        <p>
+                            A vendor-agnostic deployment tool that abstracts cloud provider specifics into a unified
+                            YAML specification.
+                        </p>
+                        <br>
+                        <p>
+                            Allows for <strong>"write once, deploy anywhere"</strong> architectures, automatically
+                            mapping generic resource definitions (e.g., "Compute Instance", "Object Store") to
+                            provider-specific implementations (EC2/S3 or GCE/GCS).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Architecture</h2>
+                    <div class="card mono" style="font-size: 0.85rem; line-height: 1.4; white-space: pre-wrap;">
+                        +----------------+ +------------------+ +--------------------+
+                        | User YAML Spec| ---> | Parser / Linter | ---> | Dependency Graph |
+                        +----------------+ +------------------+ | (DAG Resolver) |
+                        +--------------------+
+                        |
+                        v
+                        +----------------+ +------------------+ +--------------------+
+                        | State Manager | <--- | Execution Engine| <--- | Provider Plugins | | (Terraform) | | (Go
+                            Routines) | | (AWS / GCP SDKs) | +----------------+ +------------------+
+                            +--------------------+ </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Key Components</h2>
+
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>Dependency Resolution</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Resources often depend on each other. Implemented a topological sort algorithm to build a
+                        Directed Acyclic Graph (DAG) of resources, ensuring correct provisioning order.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>Self-Healing</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        A background daemon continuously polls the actual cloud state. If drift is detected (e.g., a
+                        firewall rule manually deleted), the orchestrator automatically re-applies the configuration.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Performance</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Using Go's goroutines, hundreds of resources are provisioned in parallel, significantly reducing
+                        deployment time compared to sequential execution.
+                    </p>
+                </div>
+            </div>
+
+            <div class="fade-up" style="margin-top: 3rem;">
+                <h3>Configuration Snippet</h3>
+                <div class="card mono"
+                    style="margin-top: 1rem; padding: 1.5rem; background: #000; border: 1px solid #333; overflow-x: auto;">
+                    deployment:
+                    name: "production-cluster"
+                    provider: "aws"
+                    region: "us-east-1"
+
+                    resources:
+                    - type: "compute"
+                    size: "large"
+                    replicas: 3
+                    network: "vpc-main"
+
+                    - type: "database"
+                    engine: "postgres"
+                    version: "14"
+                    backup: true
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+>>>>>>> 0f444ab90fae0033ab2d055c8c489656155cbe4a
+</html>

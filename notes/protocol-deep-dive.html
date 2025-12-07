@@ -1,0 +1,276 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFC-001: TCP HOL Blocking | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../projects/index.html">Projects</a></li>
+                <li><a href="index.html" class="active">Notes</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; right: 30%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Notes </a>
+                        <h1>RFC-001: TCP Head-of-Line Blocking</h1>
+                        <div
+                            style="margin-top: 1rem; font-family: 'JetBrains Mono'; font-size: 0.9rem; color: var(--text-secondary);">
+                            <span>Status: Draft</span>
+                            <span style="margin: 0 1rem; color: var(--accent-cyan);">//</span>
+                            <span>Date: 2025-10-12</span>
+                            <span style="margin: 0 1rem; color: var(--accent-cyan);">//</span>
+                            <span>Tags: Networking, HTTP/3</span>
+                        </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>01 // Abstract</h2>
+                    <div class="card">
+                        <p>
+                            This document explores the limitations of HTTP/2's multiplexing over a single TCP
+                            connection, specifically focusing on Head-of-Line (HOL) blocking.
+                        </p>
+                        <br>
+                        <p>
+                            We compare this with QUIC (HTTP/3), which utilizes UDP to solve this issue at the transport
+                            layer.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>02 // The Problem</h2>
+                    <div class="card">
+                        <p style="margin-bottom: 1rem;">
+                            HTTP/2 introduced multiplexing, but it introduced a new bottleneck at the transport layer.
+                            Because TCP guarantees in-order delivery, a single lost packet causes the operating system
+                            to buffer all subsequent packets until the lost one is retransmitted.
+                        </p>
+                        <p class="dim">
+                            This means that <strong style="color: #fff">all streams</strong> are blocked by a single
+                            packet loss, even if they are independent.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">03 // Visual Analysis</h2>
+
+            <div class="card mono fade-up"
+                style="padding: 2rem; background: #000; border: 1px solid #333; overflow-x: auto; white-space: pre-wrap;">
+                [Stream A] [Stream B] [Stream A] [LOST PACKET] [Stream B] [Stream A]
+                ^
+                |
+                TCP Stack waits here ---------+
+                (All subsequent data is buffered, stalling Stream A AND Stream B)
+            </div>
+
+            <div class="grid grid-2" style="margin-top: 3rem;">
+                <div class="fade-up">
+                    <h3>The Solution: QUIC</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        QUIC moves the reliability guarantees from the kernel (TCP) to user-space (on top of UDP). Since
+                        UDP has no concept of order or connections, QUIC implements independent streams natively.
+                    </p>
+                    <p class="dim"
+                        style="margin-top: 1rem; border-left: 2px solid var(--accent-cyan); padding-left: 1rem;">
+                        If a packet belonging to Stream A is lost, Stream B continues processing without interruption.
+                    </p>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h3>Conclusion</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        For high-latency or lossy networks (e.g., mobile cellular data), HTTP/3 provides a significant
+                        performance improvement over HTTP/2.
+                    </p>
+                    <p class="dim" style="margin-top: 1rem;">
+                        However, for low-latency internal datacenter traffic, the CPU overhead of user-space encryption
+                        and congestion control in QUIC may outweigh the benefits.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFC-001: TCP HOL Blocking | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../projects/index.html">Projects</a></li>
+                <li><a href="index.html" class="active">Notes</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; right: 30%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Notes </a>
+                        <h1>RFC-001: TCP Head-of-Line Blocking</h1>
+                        <div
+                            style="margin-top: 1rem; font-family: 'JetBrains Mono'; font-size: 0.9rem; color: var(--text-secondary);">
+                            <span>Status: Draft</span>
+                            <span style="margin: 0 1rem; color: var(--accent-cyan);">//</span>
+                            <span>Date: 2025-10-12</span>
+                            <span style="margin: 0 1rem; color: var(--accent-cyan);">//</span>
+                            <span>Tags: Networking, HTTP/3</span>
+                        </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>01 // Abstract</h2>
+                    <div class="card">
+                        <p>
+                            This document explores the limitations of HTTP/2's multiplexing over a single TCP
+                            connection, specifically focusing on Head-of-Line (HOL) blocking.
+                        </p>
+                        <br>
+                        <p>
+                            We compare this with QUIC (HTTP/3), which utilizes UDP to solve this issue at the transport
+                            layer.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>02 // The Problem</h2>
+                    <div class="card">
+                        <p style="margin-bottom: 1rem;">
+                            HTTP/2 introduced multiplexing, but it introduced a new bottleneck at the transport layer.
+                            Because TCP guarantees in-order delivery, a single lost packet causes the operating system
+                            to buffer all subsequent packets until the lost one is retransmitted.
+                        </p>
+                        <p class="dim">
+                            This means that <strong style="color: #fff">all streams</strong> are blocked by a single
+                            packet loss, even if they are independent.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">03 // Visual Analysis</h2>
+
+            <div class="card mono fade-up"
+                style="padding: 2rem; background: #000; border: 1px solid #333; overflow-x: auto; white-space: pre-wrap;">
+                [Stream A] [Stream B] [Stream A] [LOST PACKET] [Stream B] [Stream A]
+                ^
+                |
+                TCP Stack waits here ---------+
+                (All subsequent data is buffered, stalling Stream A AND Stream B)
+            </div>
+
+            <div class="grid grid-2" style="margin-top: 3rem;">
+                <div class="fade-up">
+                    <h3>The Solution: QUIC</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        QUIC moves the reliability guarantees from the kernel (TCP) to user-space (on top of UDP). Since
+                        UDP has no concept of order or connections, QUIC implements independent streams natively.
+                    </p>
+                    <p class="dim"
+                        style="margin-top: 1rem; border-left: 2px solid var(--accent-cyan); padding-left: 1rem;">
+                        If a packet belonging to Stream A is lost, Stream B continues processing without interruption.
+                    </p>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h3>Conclusion</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        For high-latency or lossy networks (e.g., mobile cellular data), HTTP/3 provides a significant
+                        performance improvement over HTTP/2.
+                    </p>
+                    <p class="dim" style="margin-top: 1rem;">
+                        However, for low-latency internal datacenter traffic, the CPU overhead of user-space encryption
+                        and congestion control in QUIC may outweigh the benefits.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+>>>>>>> 0f444ab90fae0033ab2d055c8c489656155cbe4a
+</html>

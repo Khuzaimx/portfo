@@ -1,0 +1,338 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Serverless Edge | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../world-logs.html">World Logs</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; left: 30%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Global Serverless Edge Platform</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [Rust] [WASM] [Global Distribution]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <!-- Dashboard Image -->
+            <div class="fade-up" style="margin-bottom: 3rem;">
+                <img src="../static/img/dashboard.png" alt="Edge Platform Dashboard"
+                    style="width: 100%; border-radius: 8px; border: 1px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            </div>
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>The Vision</h2>
+                    <div class="card">
+                        <p>
+                            Traditional cloud regions (us-east-1) are too far from the user. We needed a way to execute
+                            compute logic <strong>within 10ms</strong> of 90% of the global population.
+                        </p>
+                        <br>
+                        <p>
+                            This platform distributes WebAssembly (WASM) functions to 250+ PoPs worldwide, cold-starting
+                            faster than a TCP handshake.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Live System Status</h2>
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                            <span style="font-size: 0.8rem; color: #666; margin-left: auto;">edge-cli --watch</span>
+                        </div>
+                        <div class="terminal-body" id="terminal-logs">
+                            <!-- Logs will be injected here via JS -->
+                            <div class="log-line"><span class="log-time">[13:58:01]</span> <span
+                                    class="log-level info">INFO</span> <span>Initializing Global Control Plane...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Architecture Deep Dive</h2>
+
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>V8 Isolates</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Instead of containers (Docker), we use V8 Isolates. This allows us to run thousands of tenants
+                        on a single process with near-zero overhead and strict memory sandboxing.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>Anycast Routing</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        BGP Anycast announces the same IP address from all 250 locations. Users are automatically routed
+                        to the nearest physical datacenter via the shortest BGP path.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Distributed State</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        CRDT-based data store (Conflict-free Replicated Data Type) ensures eventual consistency across
+                        partitions without locking, perfect for edge counters and rate limits.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+    <script>
+        const logs = document.getElementById('terminal-logs');
+        const tasks = [
+            { type: 'info', msg: 'Cold start: functional-ab72 (Singapore) in 3ms' },
+            { type: 'success', msg: 'Deployment active: v2.4.1 -> EU-WEST' },
+            { type: 'warn', msg: 'High latency detected in SA-EAST-1 (142ms)' },
+            { type: 'info', msg: 'Re-routing traffic via backbone-04...' },
+            { type: 'success', msg: 'Traffic stabilized. Latency: 25ms' },
+            { type: 'info', msg: 'Garbage collection: freed 412MB in JP-TYO' },
+            { type: 'info', msg: 'Autoscaling: +50 isolates in US-EAST' }
+        ];
+
+        function addLog() {
+            const task = tasks[Math.floor(Math.random() * tasks.length)];
+            const date = new Date();
+            const time = date.toTimeString().split(' ')[0];
+
+            const line = document.createElement('div');
+            line.className = 'log-line';
+            line.innerHTML = `<span class="log-time">[${time}]</span> <span class="log-level ${task.type}">${task.type.toUpperCase()}</span> <span class="typing-cursor">${task.msg}</span>`;
+
+            // Remove previous cursor
+            const prev = logs.querySelector('.typing-cursor');
+            if (prev) prev.classList.remove('typing-cursor');
+
+            logs.appendChild(line);
+            logs.scrollTop = logs.scrollHeight;
+
+            if (logs.children.length > 20) {
+                logs.removeChild(logs.children[0]);
+            }
+        }
+
+        setInterval(addLog, 2000);
+        addLog(); // Initial run
+    </script>
+
+</body>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Serverless Edge | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../world-logs.html">World Logs</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; left: 30%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Global Serverless Edge Platform</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [Rust] [WASM] [Global Distribution]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <!-- Dashboard Image -->
+            <div class="fade-up" style="margin-bottom: 3rem;">
+                <img src="../static/img/dashboard.png" alt="Edge Platform Dashboard"
+                    style="width: 100%; border-radius: 8px; border: 1px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            </div>
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>The Vision</h2>
+                    <div class="card">
+                        <p>
+                            Traditional cloud regions (us-east-1) are too far from the user. We needed a way to execute
+                            compute logic <strong>within 10ms</strong> of 90% of the global population.
+                        </p>
+                        <br>
+                        <p>
+                            This platform distributes WebAssembly (WASM) functions to 250+ PoPs worldwide, cold-starting
+                            faster than a TCP handshake.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Live System Status</h2>
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                            <span style="font-size: 0.8rem; color: #666; margin-left: auto;">edge-cli --watch</span>
+                        </div>
+                        <div class="terminal-body" id="terminal-logs">
+                            <!-- Logs will be injected here via JS -->
+                            <div class="log-line"><span class="log-time">[13:58:01]</span> <span
+                                    class="log-level info">INFO</span> <span>Initializing Global Control Plane...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Architecture Deep Dive</h2>
+
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>V8 Isolates</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Instead of containers (Docker), we use V8 Isolates. This allows us to run thousands of tenants
+                        on a single process with near-zero overhead and strict memory sandboxing.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>Anycast Routing</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        BGP Anycast announces the same IP address from all 250 locations. Users are automatically routed
+                        to the nearest physical datacenter via the shortest BGP path.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Distributed State</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        CRDT-based data store (Conflict-free Replicated Data Type) ensures eventual consistency across
+                        partitions without locking, perfect for edge counters and rate limits.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+    <script>
+        const logs = document.getElementById('terminal-logs');
+        const tasks = [
+            { type: 'info', msg: 'Cold start: functional-ab72 (Singapore) in 3ms' },
+            { type: 'success', msg: 'Deployment active: v2.4.1 -> EU-WEST' },
+            { type: 'warn', msg: 'High latency detected in SA-EAST-1 (142ms)' },
+            { type: 'info', msg: 'Re-routing traffic via backbone-04...' },
+            { type: 'success', msg: 'Traffic stabilized. Latency: 25ms' },
+            { type: 'info', msg: 'Garbage collection: freed 412MB in JP-TYO' },
+            { type: 'info', msg: 'Autoscaling: +50 isolates in US-EAST' }
+        ];
+
+        function addLog() {
+            const task = tasks[Math.floor(Math.random() * tasks.length)];
+            const date = new Date();
+            const time = date.toTimeString().split(' ')[0];
+
+            const line = document.createElement('div');
+            line.className = 'log-line';
+            line.innerHTML = `<span class="log-time">[${time}]</span> <span class="log-level ${task.type}">${task.type.toUpperCase()}</span> <span class="typing-cursor">${task.msg}</span>`;
+
+            // Remove previous cursor
+            const prev = logs.querySelector('.typing-cursor');
+            if (prev) prev.classList.remove('typing-cursor');
+
+            logs.appendChild(line);
+            logs.scrollTop = logs.scrollHeight;
+
+            if (logs.children.length > 20) {
+                logs.removeChild(logs.children[0]);
+            }
+        }
+
+        setInterval(addLog, 2000);
+        addLog(); // Initial run
+    </script>
+
+</body>
+
+>>>>>>> 0f444ab90fae0033ab2d055c8c489656155cbe4a
+</html>

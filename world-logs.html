@@ -1,0 +1,1328 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Logs | Khuzaimx</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="static/js/main.js" defer></script>
+    <style>
+        /* Page specific overrides for dashboard feel */
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: #0a0a0a;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .world-map {
+            width: 100%;
+            height: 100%;
+            fill: #1a1a1a;
+            stroke: #333;
+            stroke-width: 0.5;
+        }
+
+        .log-feed {
+            height: 300px;
+            overflow-y: hidden;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: #888;
+            border-left: 2px solid var(--glass-border);
+            padding-left: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .feed-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+            animation: slideIn 0.2s ease-out;
+        }
+
+        .feed-ts {
+            color: #555;
+        }
+
+        .feed-type {
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        .feed-msg {
+            color: #aaa;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .status-card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff9d;
+            margin-right: 0.5rem;
+            box-shadow: 0 0 10px rgba(0, 255, 157, 0.3);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes flashMap {
+            0% {
+                r: 2;
+                opacity: 1;
+                fill: #fff;
+            }
+
+            100% {
+                r: 8;
+                opacity: 0;
+            }
+        }
+
+        /* Enforce Fixed Layouts */
+        /* Enforce Fixed Layouts */
+        .grid-2 {
+            display: flex;
+            flex-direction: column;
+            gap: 0rem;
+            width: 100%;
+        }
+
+        .grid-item {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .grid-item {
+            min-width: 0;
+        }
+
+        /* Refactored Dashboard Panels */
+        .dashboard-panel {
+            width: 100%;
+            border: 1px solid var(--glass-border);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.02);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 2rem;
+        }
+
+        .panel-header {
+            padding: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .panel-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: #fff;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .panel-desc {
+            font-size: 0.75rem;
+            color: #666;
+            line-height: 1.3;
+        }
+
+        .panel-content {
+            height: 300px;
+            /* Fixed height for content area */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects/index.html">Projects</a></li>
+                <li><a href="notes/index.html">Notes</a></li>
+                <li><a href="world-logs.html" class="active">World Logs</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <h1>Global Activity</h1>
+                <p class="hero-description"
+                    style="color: var(--text-secondary); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                    [LIVE FEED] [WIKIMEDIA STREAM] [INFRA STATUS]
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+
+            <div class="status-grid fade-up">
+                <div class="status-card">
+                    <div style="font-size: 0.8rem; color: #666; margin-bottom: 0.5rem;">USE-1 (N. Virginia)</div>
+                    <div style="font-family: 'JetBrains Mono';"><span class="status-dot"></span>OPERATIONAL</div>
+                </div>
+                <div class="status-card">
+                    <div style="font-size: 0.8rem; color: #666; margin-bottom: 0.5rem;">EUW-2 (London)</div>
+                    <div style="font-family: 'JetBrains Mono';"><span class="status-dot"></span>OPERATIONAL</div>
+                </div>
+                <div class="status-card">
+                    <div style="font-size: 0.8rem; color: #666; margin-bottom: 0.5rem;">APS-1 (Singapore)</div>
+                    <div style="font-family: 'JetBrains Mono';"><span class="status-dot"></span>OPERATIONAL</div>
+                </div>
+                <div class="status-card">
+                    <div style="font-size: 0.8rem; color: #666; margin-bottom: 0.5rem;">SAE-1 (São Paulo)</div>
+                    <div style="font-family: 'JetBrains Mono';"><span class="status-dot"></span>OPERATIONAL</div>
+                </div>
+            </div>
+
+            <div class="map-container fade-up">
+                <svg viewBox="0 0 1000 500" class="world-map" id="map-svg">
+                    <path
+                        d="M153,200 L180,180 L200,220 L150,250 Z M400,100 L450,80 L500,120 L420,150 Z M600,150 L650,130 L700,180 L620,200 Z M800,250 L850,220 L880,280 L810,300 Z"
+                        stroke-opacity="0.2" fill="none" />
+                </svg>
+            </div>
+
+            <!-- Row 3: High Density Data Stack -->
+            <div class="grid-2" style="margin-top: 2rem;">
+
+                <!-- 1. Live Stream -->
+                <div class="fade-up dashboard-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">Global Event Feed</div>
+                        <div class="panel-desc">Real-time ticker of edits to Wikimedia pages worldwide. Demonstrates
+                            high-volume websocket consumption.</div>
+                    </div>
+                    <div class="panel-content log-feed" id="stream-feed" style="border:none; padding: 0;">
+                        <div class="feed-item">
+                            <span class="feed-ts">[SYSTEM]</span>
+                            <span class="feed-msg">Connecting to stream...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Firewall Activity -->
+                <div class="fade-up dashboard-panel" style="transition-delay: 0.1s">
+                    <div class="panel-header">
+                        <div class="panel-title">Firewall Activity</div>
+                        <div class="panel-desc">Security layer visualization showing blocked malicious traffic (SQLi,
+                            XSS, DDoS) with source IP and target ports.</div>
+                    </div>
+                    <div class="panel-content" style="padding: 1rem;">
+                        <div style="flex: 1; overflow-y: hidden; font-family: 'JetBrains Mono'; font-size: 0.75rem;"
+                            id="threat-feed">
+                            <!-- Injected via JS -->
+                        </div>
+                        <div
+                            style="border-top: 1px solid #333; padding-top: 0.5rem; margin-top: 0.5rem; color: #ff3333; font-size: 0.75rem; display: flex; justify-content: space-between;">
+                            <span>THREATS_MITIGATED: <span id="block-count">0</span></span>
+                            <span>STATUS: <span style="color:#00ff9d">ACTIVE</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Edge Traffic -->
+                <div class="fade-up dashboard-panel" style="transition-delay: 0.2s">
+                    <div class="panel-header">
+                        <div class="panel-title">Edge Traffic Volume</div>
+                        <div class="panel-desc">Real-time monitor of global CDN throughput in Terabytes per second.
+                        </div>
+                    </div>
+                    <div class="panel-content" style="padding: 0;">
+                        <div class="metric-overlay"
+                            style="position: absolute; top: 15px; right: 15px; text-align: right; z-index: 10;">
+                            <div style="font-family: 'JetBrains Mono'; font-size: 1.5rem; color: #fff;">
+                                <span id="bw-val">0.0</span> <span style="font-size: 0.8rem; color: #888;">TB/s</span>
+                            </div>
+                            <div style="font-family: 'JetBrains Mono'; font-size: 0.7rem; color: #666;">
+                                PEAK: <span id="bw-peak">0.0</span> | AVG: <span id="bw-avg">0.0</span>
+                            </div>
+                        </div>
+                        <svg width="100%" height="100%" preserveAspectRatio="none" style="opacity: 0.6;">
+                            <defs>
+                                <linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:var(--accent-cyan);stop-opacity:0.2" />
+                                    <stop offset="100%" style="stop-color:var(--accent-cyan);stop-opacity:0" />
+                                </linearGradient>
+                            </defs>
+                            <path id="bw-path" d="" fill="url(#grad1)" stroke="var(--accent-cyan)" stroke-width="2"
+                                vector-effect="non-scaling-stroke" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 4. Microservice Health -->
+                <div class="fade-up dashboard-panel" style="transition-delay: 0.3s">
+                    <div class="panel-header">
+                        <div class="panel-title">Microservice Health</div>
+                        <div class="panel-desc">Cluster node status visualization. Green=Healthy, Yellow=Load,
+                            Red=Restarting.</div>
+                    </div>
+                    <div class="panel-content" style="padding: 1.5rem;">
+                        <div id="node-grid"
+                            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(10px, 1fr)); gap: 4px; flex: 1;">
+                            <!-- Nodes -->
+                        </div>
+                        <div
+                            style="margin-top: 1rem; font-family: 'JetBrains Mono'; font-size: 0.7rem; color: #666; display: flex; gap: 1rem;">
+                            <span><span style="color:#00ff9d">●</span> OPTIMAL: 98%</span>
+                            <span><span style="color:#ffcc00">●</span> DEGRADED: 1.5%</span>
+                            <span><span style="color:#ff3333">●</span> CRITICAL: 0.5%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Global Transaction Ledger -->
+                <div class="fade-up dashboard-panel" style="transition-delay: 0.4s">
+                    <div class="panel-header">
+                        <div class="panel-title">Global Transaction Ledger</div>
+                        <div class="panel-desc">Feed of database commits across multi-region clusters showing latency
+                            and consistency.</div>
+                    </div>
+                    <div class="panel-content" style="padding: 1rem;">
+                        <div
+                            style="display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid #333; padding-bottom: 0.5rem; margin-bottom: 0.5rem; font-family: 'JetBrains Mono'; font-size: 0.7rem; color: #888;">
+                            <span>REGION</span>
+                            <span style="text-align: center;">LATENCY</span>
+                            <span style="text-align: right;">STATUS</span>
+                        </div>
+                        <div id="ledger-feed"
+                            style="overflow-y: hidden; flex: 1; font-family: 'JetBrains Mono'; font-size: 0.75rem;">
+                            <!-- Injected JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Neural Inference Engine -->
+                <div class="fade-up dashboard-panel" style="transition-delay: 0.5s">
+                    <div class="panel-header">
+                        <div class="panel-title">Neural Inference Engine</div>
+                        <div class="panel-desc">Visualizer for AI model token processing queue. Blocks represent active
+                            batches.</div>
+                    </div>
+                    <div class="panel-content" style="padding: 1rem; justify-content: center; align-items: center;">
+                        <div id="neural-container"
+                            style="width: 100%; display: flex; gap: 5px; height: 60px; align-items: flex-end; justify-content: center;">
+                            <!-- Bars injected via JS -->
+                        </div>
+                        <div style="margin-top: 1rem; font-family: 'JetBrains Mono'; font-size: 0.8rem; color: #fff;">
+                            Processing <span id="token-rate" style="color: var(--accent-cyan)">0</span> tokens/sec
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Live Blockchain Mempool -->
+            <div class="fade-up dashboard-panel" style="transition-delay: 0.6s">
+                <div class="panel-header">
+                    <div class="panel-title">Live Blockchain Mempool</div>
+                    <div class="panel-desc">Real-time unconfirmed Bitcoin transactions via public WebSocket. Actual
+                        value transfer occurring now.</div>
+                </div>
+                <div class="panel-content log-feed" id="btc-feed" style="border:none; padding: 0;">
+                    <div class="feed-item">
+                        <span class="feed-ts">[SYSTEM]</span>
+                        <span class="feed-msg">Connecting to Blockchain.info...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Vector Map Generation ---
+        const svg = document.getElementById('map-svg');
+        const clusters = [
+            { x: 200, y: 150, w: 150, h: 100 },
+            { x: 220, y: 300, w: 80, h: 120 },
+            { x: 480, y: 130, w: 100, h: 80 },
+            { x: 520, y: 220, w: 120, h: 150 },
+            { x: 700, y: 120, w: 200, h: 150 },
+            { x: 800, y: 350, w: 100, h: 80 }
+        ];
+
+        for (let i = 0; i < 300; i++) {
+            const c = clusters[Math.floor(Math.random() * clusters.length)];
+            const cx = c.x + Math.random() * c.w;
+            const cy = c.y + Math.random() * c.h;
+            const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            circle.setAttribute("cx", cx); circle.setAttribute("cy", cy); circle.setAttribute("r", 1);
+            circle.setAttribute("fill", "#333");
+            svg.appendChild(circle);
+        }
+
+        // --- Stream Logic (Wikimedia) ---
+        const feed = document.getElementById('stream-feed');
+        let lastStreamTime = 0;
+
+        function addFeedItem(type, msg) {
+            // EXTREME THROTTLE (4 seconds)
+            const nowTime = Date.now();
+            if (nowTime - lastStreamTime < 4000) return;
+            lastStreamTime = nowTime;
+
+            const now = new Date().toLocaleTimeString();
+            const div = document.createElement('div');
+            div.className = 'feed-item';
+
+            // Allow wrapping
+            div.style.flexWrap = "wrap";
+
+            div.innerHTML = `
+                <span class="feed-ts" style="font-size:0.7rem; color:#666; width: 80px; flex-shrink: 0;">[${now}]</span>
+                <span class="feed-type" style="width: 70px; flex-shrink: 0; color:var(--accent-cyan);">${type.toUpperCase()}</span>
+                <span class="feed-msg" style="flex: 1; word-break: break-word; white-space: normal; line-height: 1.4;">${msg}</span>
+            `;
+            feed.appendChild(div);
+            if (feed.children.length > 5) feed.firstChild.remove();
+            // feed.scrollTop = feed.scrollHeight; 
+        }
+
+        const url = 'https://stream.wikimedia.org/v2/stream/recentchange';
+        const source = new EventSource(url);
+        source.onopen = () => addFeedItem('SYS', 'Stream Connection Established');
+        source.onmessage = (e) => {
+            if (Math.random() > 0.9) {
+                const c = clusters[Math.floor(Math.random() * clusters.length)];
+                const cx = c.x + Math.random() * c.w;
+                const cy = c.y + Math.random() * c.h;
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute("cx", cx); circle.setAttribute("cy", cy); circle.setAttribute("r", 2);
+                circle.setAttribute("fill", "#fff");
+                circle.style.animation = "flashMap 1s ease-out forwards";
+                svg.appendChild(circle);
+                setTimeout(() => circle.remove(), 1000);
+            }
+
+            const data = JSON.parse(e.data);
+            if (Math.random() > 0.5) addFeedItem(data.type || 'EDIT', data.title || 'Unknown Page');
+        };
+
+        // --- Threat Intel Simulation ---
+        const threatFeed = document.getElementById('threat-feed');
+        const blockCount = document.getElementById('block-count');
+        let blocks = 41022;
+        const threats = [
+            { t: 'SQL_INJECTION', p: 'TCP:3306' },
+            { t: 'XSS_ATTEMPT', p: 'HTTP:80' },
+            { t: 'DDOS_VOL', p: 'UDP:53' },
+            { t: 'PORT_SCAN', p: 'TCP:ALL' },
+            { t: 'BRUTE_FORCE', p: 'SSH:22' },
+            { t: 'MALWARE_C2', p: 'HTTPS:443' }
+        ];
+
+        // SLOWER INTERVAL (4500ms)
+        setInterval(() => {
+            blocks++;
+            blockCount.innerText = blocks.toLocaleString();
+
+            const ip = `${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`;
+            const threatObj = threats[Math.floor(Math.random() * threats.length)];
+
+            const div = document.createElement('div');
+            div.style.marginBottom = '8px';
+            div.style.borderBottom = '1px solid #222';
+            div.style.paddingBottom = '4px';
+            div.innerHTML = `
+                <div style="display:flex; justify-content:space-between; color:#ff3333">
+                    <span>[BLOCK] ${threatObj.t}</span>
+                    <span>${threatObj.p}</span>
+                </div>
+                <div style="color:#666; font-size: 0.7rem;">SRC: ${ip} | ACTION: DROP</div>
+            `;
+            threatFeed.appendChild(div);
+
+            if (threatFeed.children.length > 5) threatFeed.firstChild.remove();
+        }, 4500);
+
+        // --- Bandwidth Monitor (SVG Graph) ---
+        const bwPath = document.getElementById('bw-path');
+        const bwVal = document.getElementById('bw-val');
+        const bwPeakEl = document.getElementById('bw-peak');
+        const bwAvgEl = document.getElementById('bw-avg');
+
+        const points = new Array(30).fill(50);
+        let bwPeak = 0;
+
+        // SLOWER UPDATE (2000ms)
+        setInterval(() => {
+            const prev = points[points.length - 1];
+            let next = prev + (Math.random() * 10 - 5);
+            if (next > 95) next = 95;
+            if (next < 5) next = 5;
+
+            points.push(next);
+            points.shift();
+
+            let d = `M 0,${100 - points[0]} `;
+            const step = 100 / (points.length - 1);
+            let sum = 0;
+            for (let i = 1; i < points.length; i++) {
+                d += `L ${i * step},${100 - points[i]} `;
+                sum += points[i];
+            }
+            const fillD = d + `L 100,100 L 0,100 Z`;
+            bwPath.setAttribute('d', fillD);
+
+            const val = next / 10;
+            if (val > bwPeak) bwPeak = val;
+
+            bwVal.innerText = val.toFixed(1);
+            bwPeakEl.innerText = bwPeak.toFixed(1);
+            bwAvgEl.innerText = (sum / points.length / 10).toFixed(1);
+
+        }, 2000);
+
+        // --- Node Health Heatmap ---
+        const nodeGrid = document.getElementById('node-grid');
+        for (let i = 0; i < 100; i++) {
+            const node = document.createElement('div');
+            node.style.width = '8px';
+            node.style.height = '8px';
+            node.style.background = '#00ff9d';
+            node.style.borderRadius = '2px';
+            node.style.opacity = '0.6';
+            nodeGrid.appendChild(node);
+        }
+
+        setInterval(() => {
+            const nodes = nodeGrid.children;
+            if (Math.random() > 0.5) {
+                nodes[Math.floor(Math.random() * nodes.length)].style.background = '#00ff9d';
+            }
+            if (Math.random() > 0.8) {
+                const target = nodes[Math.floor(Math.random() * nodes.length)];
+                const rand = Math.random();
+                if (rand > 0.6) target.style.background = '#ffcc00';
+                else target.style.background = '#ff3333';
+            }
+        }, 400);
+
+        // --- Global Transaction Ledger ---
+        const ledgerFeed = document.getElementById('ledger-feed');
+        const regions = ['US-EAST-1', 'EU-WEST-2', 'AP-SOUTH-1', 'SA-EAST-1'];
+
+        setInterval(() => {
+            const region = regions[Math.floor(Math.random() * regions.length)];
+            const latency = Math.floor(Math.random() * 40 + 10);
+
+            const div = document.createElement('div');
+            div.style.display = 'grid';
+            div.style.gridTemplateColumns = '1fr 1fr 1fr';
+            div.style.marginBottom = '6px';
+            div.style.borderBottom = '1px solid #222';
+            div.style.paddingBottom = '2px';
+            div.innerHTML = `
+                <span>${region}</span>
+                <span style="text-align:center; color: var(--accent-cyan)">${latency}ms</span>
+                <span style="text-align:right; color: #00ff9d">COMMIT</span>
+            `;
+            ledgerFeed.appendChild(div);
+            if (ledgerFeed.children.length > 8) ledgerFeed.firstChild.remove();
+        }, 1200);
+
+        // --- Neural Inference Engine ---
+        const neuralCont = document.getElementById('neural-container');
+        const tokenRate = document.getElementById('token-rate');
+
+        // Create bars
+        for (let i = 0; i < 20; i++) {
+            const bar = document.createElement('div');
+            bar.style.width = '10px';
+            bar.style.height = '10px';
+            bar.style.background = 'var(--accent-cyan)';
+            bar.style.opacity = '0.2';
+            bar.style.borderRadius = '2px';
+            bar.style.transition = 'height 0.2s ease';
+            neuralCont.appendChild(bar);
+        }
+
+        setInterval(() => {
+            const bars = neuralCont.children;
+            let totalActivity = 0;
+            for (let i = 0; i < bars.length; i++) {
+                const h = Math.floor(Math.random() * 50 + 10);
+                bars[i].style.height = h + 'px';
+                bars[i].style.opacity = Math.random() > 0.5 ? '0.8' : '0.3';
+                totalActivity += h;
+            }
+            tokenRate.innerText = (totalActivity * 12).toLocaleString();
+        }, 800);
+
+        // --- Live Blockchain Mempool (Real Data) ---
+        const btcFeed = document.getElementById('btc-feed');
+        const btcWs = new WebSocket('wss://ws.blockchain.info/inv');
+        let lastBtcTime = 0;
+
+        btcWs.onopen = () => {
+            btcWs.send(JSON.stringify({ "op": "unconfirmed_sub" }));
+            const div = document.createElement('div');
+            div.className = 'feed-item';
+            div.innerHTML = `<span class="feed-ts">[SYS]</span><span class="feed-msg" style="color:#00ff9d">Connected to BTC Mainnet</span>`;
+            btcFeed.appendChild(div);
+        };
+
+        btcWs.onmessage = (msg) => {
+            const nowTime = Date.now();
+            if (nowTime - lastBtcTime < 800) return; // Throttle readability
+            lastBtcTime = nowTime;
+
+            try {
+                const data = JSON.parse(msg.data);
+                if (data.op === 'utx') {
+                    const tx = data.x;
+                    const hash = tx.hash.substring(0, 15) + '...';
+                    let totalVal = 0;
+                    if (tx.out) {
+                        for (let out of tx.out) {
+                            totalVal += out.value;
+                        }
+                    }
+                    const btcVal = (totalVal / 100000000).toFixed(4); // Satoshis to BTC
+
+                    const div = document.createElement('div');
+                    div.className = 'feed-item';
+                    div.style.flexWrap = "wrap";
+                    div.innerHTML = `
+                        <span class="feed-ts" style="width: 80px; flex-shrink: 0; color:#555;">[TX]</span>
+                        <span class="feed-type" style="width: 100px; flex-shrink: 0; color:#f7931a;">${btcVal} BTC</span>
+                        <span class="feed-msg" style="flex: 1; font-family:'JetBrains Mono'; font-size: 0.7rem;">ID: ${hash}</span>
+                    `;
+                    btcFeed.appendChild(div);
+                    if (btcFeed.children.length > 6) btcFeed.firstChild.remove();
+                }
+            } catch (e) { console.error(e); }
+        };
+
+    </script>
+</body>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Logs | Khuzaimx</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="static/js/main.js" defer></script>
+    <style>
+        /* Page specific overrides for dashboard feel */
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: #0a0a0a;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .world-map {
+            width: 100%;
+            height: 100%;
+            fill: #1a1a1a;
+            stroke: #333;
+            stroke-width: 0.5;
+        }
+
+        .log-feed {
+            height: 300px;
+            overflow-y: hidden;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: #888;
+            border-left: 2px solid var(--glass-border);
+            padding-left: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .feed-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+            animation: slideIn 0.2s ease-out;
+        }
+
+        .feed-ts {
+            color: #555;
+        }
+
+        .feed-type {
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        .feed-msg {
+            color: #aaa;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .status-card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff9d;
+            margin-right: 0.5rem;
+            box-shadow: 0 0 10px rgba(0, 255, 157, 0.3);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes flashMap {
+            0% {
+                r: 2;
+                opacity: 1;
+                fill: #fff;
+            }
+
+            100% {
+                r: 8;
+                opacity: 0;
+            }
+        }
+
+        /* Enforce Fixed Layouts */
+        /* Enforce Fixed Layouts */
+        .grid-2 {
+            display: flex;
+            flex-direction: column;
+            gap: 0rem;
+            width: 100%;
+        }
+
+        .grid-item {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .grid-item {
+            min-width: 0;
+        }
+
+        /* Refactored Dashboard Panels */
+        .dashboard-panel {
+            width: 100%;
+            border: 1px solid var(--glass-border);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.02);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 2rem;
+        }
+
+        .panel-header {
+            padding: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .panel-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: #fff;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .panel-desc {
+            font-size: 0.75rem;
+            color: #666;
+            line-height: 1.3;
+        }
+
+        .panel-content {
+            height: 300px;
+            /* Fixed height for content area */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects/index.html">Projects</a></li>
+                <li><a href="notes/index.html">Notes</a></li>
+                <li><a href="world-logs.html" class="active">World Logs</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <h1>Global Activity</h1>
+                <p class="hero-description"
+                    style="color: var(--text-secondary); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                    [LIVE FEED] [WIKIMEDIA STREAM] [INFRA STATUS]
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+
+            <div class="status-grid fade-up">
+                <div class="status-card">
+                    <div style="font-size: 0.8rem; color: #666; margin-bottom: 0.5rem;">USE-1 (N. Virginia)</div>
+                    <div style="font-family: 'JetBrains Mono';"><span class="status-dot"></span>OPERATIONAL</div>
+                </div>
+                <div class="status-card">
+                    <div style="font-size: 0.8rem; color: #666; margin-bottom: 0.5rem;">EUW-2 (London)</div>
+                    <div style="font-family: 'JetBrains Mono';"><span class="status-dot"></span>OPERATIONAL</div>
+                </div>
+                <div class="status-card">
+                    <div style="font-size: 0.8rem; color: #666; margin-bottom: 0.5rem;">APS-1 (Singapore)</div>
+                    <div style="font-family: 'JetBrains Mono';"><span class="status-dot"></span>OPERATIONAL</div>
+                </div>
+                <div class="status-card">
+                    <div style="font-size: 0.8rem; color: #666; margin-bottom: 0.5rem;">SAE-1 (São Paulo)</div>
+                    <div style="font-family: 'JetBrains Mono';"><span class="status-dot"></span>OPERATIONAL</div>
+                </div>
+            </div>
+
+            <div class="map-container fade-up">
+                <svg viewBox="0 0 1000 500" class="world-map" id="map-svg">
+                    <path
+                        d="M153,200 L180,180 L200,220 L150,250 Z M400,100 L450,80 L500,120 L420,150 Z M600,150 L650,130 L700,180 L620,200 Z M800,250 L850,220 L880,280 L810,300 Z"
+                        stroke-opacity="0.2" fill="none" />
+                </svg>
+            </div>
+
+            <!-- Row 3: High Density Data Stack -->
+            <div class="grid-2" style="margin-top: 2rem;">
+
+                <!-- 1. Live Stream -->
+                <div class="fade-up dashboard-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">Global Event Feed</div>
+                        <div class="panel-desc">Real-time ticker of edits to Wikimedia pages worldwide. Demonstrates
+                            high-volume websocket consumption.</div>
+                    </div>
+                    <div class="panel-content log-feed" id="stream-feed" style="border:none; padding: 0;">
+                        <div class="feed-item">
+                            <span class="feed-ts">[SYSTEM]</span>
+                            <span class="feed-msg">Connecting to stream...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Firewall Activity -->
+                <div class="fade-up dashboard-panel" style="transition-delay: 0.1s">
+                    <div class="panel-header">
+                        <div class="panel-title">Firewall Activity</div>
+                        <div class="panel-desc">Security layer visualization showing blocked malicious traffic (SQLi,
+                            XSS, DDoS) with source IP and target ports.</div>
+                    </div>
+                    <div class="panel-content" style="padding: 1rem;">
+                        <div style="flex: 1; overflow-y: hidden; font-family: 'JetBrains Mono'; font-size: 0.75rem;"
+                            id="threat-feed">
+                            <!-- Injected via JS -->
+                        </div>
+                        <div
+                            style="border-top: 1px solid #333; padding-top: 0.5rem; margin-top: 0.5rem; color: #ff3333; font-size: 0.75rem; display: flex; justify-content: space-between;">
+                            <span>THREATS_MITIGATED: <span id="block-count">0</span></span>
+                            <span>STATUS: <span style="color:#00ff9d">ACTIVE</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Edge Traffic -->
+                <div class="fade-up dashboard-panel" style="transition-delay: 0.2s">
+                    <div class="panel-header">
+                        <div class="panel-title">Edge Traffic Volume</div>
+                        <div class="panel-desc">Real-time monitor of global CDN throughput in Terabytes per second.
+                        </div>
+                    </div>
+                    <div class="panel-content" style="padding: 0;">
+                        <div class="metric-overlay"
+                            style="position: absolute; top: 15px; right: 15px; text-align: right; z-index: 10;">
+                            <div style="font-family: 'JetBrains Mono'; font-size: 1.5rem; color: #fff;">
+                                <span id="bw-val">0.0</span> <span style="font-size: 0.8rem; color: #888;">TB/s</span>
+                            </div>
+                            <div style="font-family: 'JetBrains Mono'; font-size: 0.7rem; color: #666;">
+                                PEAK: <span id="bw-peak">0.0</span> | AVG: <span id="bw-avg">0.0</span>
+                            </div>
+                        </div>
+                        <svg width="100%" height="100%" preserveAspectRatio="none" style="opacity: 0.6;">
+                            <defs>
+                                <linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:var(--accent-cyan);stop-opacity:0.2" />
+                                    <stop offset="100%" style="stop-color:var(--accent-cyan);stop-opacity:0" />
+                                </linearGradient>
+                            </defs>
+                            <path id="bw-path" d="" fill="url(#grad1)" stroke="var(--accent-cyan)" stroke-width="2"
+                                vector-effect="non-scaling-stroke" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 4. Microservice Health -->
+                <div class="fade-up dashboard-panel" style="transition-delay: 0.3s">
+                    <div class="panel-header">
+                        <div class="panel-title">Microservice Health</div>
+                        <div class="panel-desc">Cluster node status visualization. Green=Healthy, Yellow=Load,
+                            Red=Restarting.</div>
+                    </div>
+                    <div class="panel-content" style="padding: 1.5rem;">
+                        <div id="node-grid"
+                            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(10px, 1fr)); gap: 4px; flex: 1;">
+                            <!-- Nodes -->
+                        </div>
+                        <div
+                            style="margin-top: 1rem; font-family: 'JetBrains Mono'; font-size: 0.7rem; color: #666; display: flex; gap: 1rem;">
+                            <span><span style="color:#00ff9d">●</span> OPTIMAL: 98%</span>
+                            <span><span style="color:#ffcc00">●</span> DEGRADED: 1.5%</span>
+                            <span><span style="color:#ff3333">●</span> CRITICAL: 0.5%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Global Transaction Ledger -->
+                <div class="fade-up dashboard-panel" style="transition-delay: 0.4s">
+                    <div class="panel-header">
+                        <div class="panel-title">Global Transaction Ledger</div>
+                        <div class="panel-desc">Feed of database commits across multi-region clusters showing latency
+                            and consistency.</div>
+                    </div>
+                    <div class="panel-content" style="padding: 1rem;">
+                        <div
+                            style="display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid #333; padding-bottom: 0.5rem; margin-bottom: 0.5rem; font-family: 'JetBrains Mono'; font-size: 0.7rem; color: #888;">
+                            <span>REGION</span>
+                            <span style="text-align: center;">LATENCY</span>
+                            <span style="text-align: right;">STATUS</span>
+                        </div>
+                        <div id="ledger-feed"
+                            style="overflow-y: hidden; flex: 1; font-family: 'JetBrains Mono'; font-size: 0.75rem;">
+                            <!-- Injected JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Neural Inference Engine -->
+                <div class="fade-up dashboard-panel" style="transition-delay: 0.5s">
+                    <div class="panel-header">
+                        <div class="panel-title">Neural Inference Engine</div>
+                        <div class="panel-desc">Visualizer for AI model token processing queue. Blocks represent active
+                            batches.</div>
+                    </div>
+                    <div class="panel-content" style="padding: 1rem; justify-content: center; align-items: center;">
+                        <div id="neural-container"
+                            style="width: 100%; display: flex; gap: 5px; height: 60px; align-items: flex-end; justify-content: center;">
+                            <!-- Bars injected via JS -->
+                        </div>
+                        <div style="margin-top: 1rem; font-family: 'JetBrains Mono'; font-size: 0.8rem; color: #fff;">
+                            Processing <span id="token-rate" style="color: var(--accent-cyan)">0</span> tokens/sec
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Live Blockchain Mempool -->
+            <div class="fade-up dashboard-panel" style="transition-delay: 0.6s">
+                <div class="panel-header">
+                    <div class="panel-title">Live Blockchain Mempool</div>
+                    <div class="panel-desc">Real-time unconfirmed Bitcoin transactions via public WebSocket. Actual
+                        value transfer occurring now.</div>
+                </div>
+                <div class="panel-content log-feed" id="btc-feed" style="border:none; padding: 0;">
+                    <div class="feed-item">
+                        <span class="feed-ts">[SYSTEM]</span>
+                        <span class="feed-msg">Connecting to Blockchain.info...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Vector Map Generation ---
+        const svg = document.getElementById('map-svg');
+        const clusters = [
+            { x: 200, y: 150, w: 150, h: 100 },
+            { x: 220, y: 300, w: 80, h: 120 },
+            { x: 480, y: 130, w: 100, h: 80 },
+            { x: 520, y: 220, w: 120, h: 150 },
+            { x: 700, y: 120, w: 200, h: 150 },
+            { x: 800, y: 350, w: 100, h: 80 }
+        ];
+
+        for (let i = 0; i < 300; i++) {
+            const c = clusters[Math.floor(Math.random() * clusters.length)];
+            const cx = c.x + Math.random() * c.w;
+            const cy = c.y + Math.random() * c.h;
+            const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            circle.setAttribute("cx", cx); circle.setAttribute("cy", cy); circle.setAttribute("r", 1);
+            circle.setAttribute("fill", "#333");
+            svg.appendChild(circle);
+        }
+
+        // --- Stream Logic (Wikimedia) ---
+        const feed = document.getElementById('stream-feed');
+        let lastStreamTime = 0;
+
+        function addFeedItem(type, msg) {
+            // EXTREME THROTTLE (4 seconds)
+            const nowTime = Date.now();
+            if (nowTime - lastStreamTime < 4000) return;
+            lastStreamTime = nowTime;
+
+            const now = new Date().toLocaleTimeString();
+            const div = document.createElement('div');
+            div.className = 'feed-item';
+
+            // Allow wrapping
+            div.style.flexWrap = "wrap";
+
+            div.innerHTML = `
+                <span class="feed-ts" style="font-size:0.7rem; color:#666; width: 80px; flex-shrink: 0;">[${now}]</span>
+                <span class="feed-type" style="width: 70px; flex-shrink: 0; color:var(--accent-cyan);">${type.toUpperCase()}</span>
+                <span class="feed-msg" style="flex: 1; word-break: break-word; white-space: normal; line-height: 1.4;">${msg}</span>
+            `;
+            feed.appendChild(div);
+            if (feed.children.length > 5) feed.firstChild.remove();
+            // feed.scrollTop = feed.scrollHeight; 
+        }
+
+        const url = 'https://stream.wikimedia.org/v2/stream/recentchange';
+        const source = new EventSource(url);
+        source.onopen = () => addFeedItem('SYS', 'Stream Connection Established');
+        source.onmessage = (e) => {
+            if (Math.random() > 0.9) {
+                const c = clusters[Math.floor(Math.random() * clusters.length)];
+                const cx = c.x + Math.random() * c.w;
+                const cy = c.y + Math.random() * c.h;
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute("cx", cx); circle.setAttribute("cy", cy); circle.setAttribute("r", 2);
+                circle.setAttribute("fill", "#fff");
+                circle.style.animation = "flashMap 1s ease-out forwards";
+                svg.appendChild(circle);
+                setTimeout(() => circle.remove(), 1000);
+            }
+
+            const data = JSON.parse(e.data);
+            if (Math.random() > 0.5) addFeedItem(data.type || 'EDIT', data.title || 'Unknown Page');
+        };
+
+        // --- Threat Intel Simulation ---
+        const threatFeed = document.getElementById('threat-feed');
+        const blockCount = document.getElementById('block-count');
+        let blocks = 41022;
+        const threats = [
+            { t: 'SQL_INJECTION', p: 'TCP:3306' },
+            { t: 'XSS_ATTEMPT', p: 'HTTP:80' },
+            { t: 'DDOS_VOL', p: 'UDP:53' },
+            { t: 'PORT_SCAN', p: 'TCP:ALL' },
+            { t: 'BRUTE_FORCE', p: 'SSH:22' },
+            { t: 'MALWARE_C2', p: 'HTTPS:443' }
+        ];
+
+        // SLOWER INTERVAL (4500ms)
+        setInterval(() => {
+            blocks++;
+            blockCount.innerText = blocks.toLocaleString();
+
+            const ip = `${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`;
+            const threatObj = threats[Math.floor(Math.random() * threats.length)];
+
+            const div = document.createElement('div');
+            div.style.marginBottom = '8px';
+            div.style.borderBottom = '1px solid #222';
+            div.style.paddingBottom = '4px';
+            div.innerHTML = `
+                <div style="display:flex; justify-content:space-between; color:#ff3333">
+                    <span>[BLOCK] ${threatObj.t}</span>
+                    <span>${threatObj.p}</span>
+                </div>
+                <div style="color:#666; font-size: 0.7rem;">SRC: ${ip} | ACTION: DROP</div>
+            `;
+            threatFeed.appendChild(div);
+
+            if (threatFeed.children.length > 5) threatFeed.firstChild.remove();
+        }, 4500);
+
+        // --- Bandwidth Monitor (SVG Graph) ---
+        const bwPath = document.getElementById('bw-path');
+        const bwVal = document.getElementById('bw-val');
+        const bwPeakEl = document.getElementById('bw-peak');
+        const bwAvgEl = document.getElementById('bw-avg');
+
+        const points = new Array(30).fill(50);
+        let bwPeak = 0;
+
+        // SLOWER UPDATE (2000ms)
+        setInterval(() => {
+            const prev = points[points.length - 1];
+            let next = prev + (Math.random() * 10 - 5);
+            if (next > 95) next = 95;
+            if (next < 5) next = 5;
+
+            points.push(next);
+            points.shift();
+
+            let d = `M 0,${100 - points[0]} `;
+            const step = 100 / (points.length - 1);
+            let sum = 0;
+            for (let i = 1; i < points.length; i++) {
+                d += `L ${i * step},${100 - points[i]} `;
+                sum += points[i];
+            }
+            const fillD = d + `L 100,100 L 0,100 Z`;
+            bwPath.setAttribute('d', fillD);
+
+            const val = next / 10;
+            if (val > bwPeak) bwPeak = val;
+
+            bwVal.innerText = val.toFixed(1);
+            bwPeakEl.innerText = bwPeak.toFixed(1);
+            bwAvgEl.innerText = (sum / points.length / 10).toFixed(1);
+
+        }, 2000);
+
+        // --- Node Health Heatmap ---
+        const nodeGrid = document.getElementById('node-grid');
+        for (let i = 0; i < 100; i++) {
+            const node = document.createElement('div');
+            node.style.width = '8px';
+            node.style.height = '8px';
+            node.style.background = '#00ff9d';
+            node.style.borderRadius = '2px';
+            node.style.opacity = '0.6';
+            nodeGrid.appendChild(node);
+        }
+
+        setInterval(() => {
+            const nodes = nodeGrid.children;
+            if (Math.random() > 0.5) {
+                nodes[Math.floor(Math.random() * nodes.length)].style.background = '#00ff9d';
+            }
+            if (Math.random() > 0.8) {
+                const target = nodes[Math.floor(Math.random() * nodes.length)];
+                const rand = Math.random();
+                if (rand > 0.6) target.style.background = '#ffcc00';
+                else target.style.background = '#ff3333';
+            }
+        }, 400);
+
+        // --- Global Transaction Ledger ---
+        const ledgerFeed = document.getElementById('ledger-feed');
+        const regions = ['US-EAST-1', 'EU-WEST-2', 'AP-SOUTH-1', 'SA-EAST-1'];
+
+        setInterval(() => {
+            const region = regions[Math.floor(Math.random() * regions.length)];
+            const latency = Math.floor(Math.random() * 40 + 10);
+
+            const div = document.createElement('div');
+            div.style.display = 'grid';
+            div.style.gridTemplateColumns = '1fr 1fr 1fr';
+            div.style.marginBottom = '6px';
+            div.style.borderBottom = '1px solid #222';
+            div.style.paddingBottom = '2px';
+            div.innerHTML = `
+                <span>${region}</span>
+                <span style="text-align:center; color: var(--accent-cyan)">${latency}ms</span>
+                <span style="text-align:right; color: #00ff9d">COMMIT</span>
+            `;
+            ledgerFeed.appendChild(div);
+            if (ledgerFeed.children.length > 8) ledgerFeed.firstChild.remove();
+        }, 1200);
+
+        // --- Neural Inference Engine ---
+        const neuralCont = document.getElementById('neural-container');
+        const tokenRate = document.getElementById('token-rate');
+
+        // Create bars
+        for (let i = 0; i < 20; i++) {
+            const bar = document.createElement('div');
+            bar.style.width = '10px';
+            bar.style.height = '10px';
+            bar.style.background = 'var(--accent-cyan)';
+            bar.style.opacity = '0.2';
+            bar.style.borderRadius = '2px';
+            bar.style.transition = 'height 0.2s ease';
+            neuralCont.appendChild(bar);
+        }
+
+        setInterval(() => {
+            const bars = neuralCont.children;
+            let totalActivity = 0;
+            for (let i = 0; i < bars.length; i++) {
+                const h = Math.floor(Math.random() * 50 + 10);
+                bars[i].style.height = h + 'px';
+                bars[i].style.opacity = Math.random() > 0.5 ? '0.8' : '0.3';
+                totalActivity += h;
+            }
+            tokenRate.innerText = (totalActivity * 12).toLocaleString();
+        }, 800);
+
+        // --- Live Blockchain Mempool (Real Data) ---
+        const btcFeed = document.getElementById('btc-feed');
+        const btcWs = new WebSocket('wss://ws.blockchain.info/inv');
+        let lastBtcTime = 0;
+
+        btcWs.onopen = () => {
+            btcWs.send(JSON.stringify({ "op": "unconfirmed_sub" }));
+            const div = document.createElement('div');
+            div.className = 'feed-item';
+            div.innerHTML = `<span class="feed-ts">[SYS]</span><span class="feed-msg" style="color:#00ff9d">Connected to BTC Mainnet</span>`;
+            btcFeed.appendChild(div);
+        };
+
+        btcWs.onmessage = (msg) => {
+            const nowTime = Date.now();
+            if (nowTime - lastBtcTime < 800) return; // Throttle readability
+            lastBtcTime = nowTime;
+
+            try {
+                const data = JSON.parse(msg.data);
+                if (data.op === 'utx') {
+                    const tx = data.x;
+                    const hash = tx.hash.substring(0, 15) + '...';
+                    let totalVal = 0;
+                    if (tx.out) {
+                        for (let out of tx.out) {
+                            totalVal += out.value;
+                        }
+                    }
+                    const btcVal = (totalVal / 100000000).toFixed(4); // Satoshis to BTC
+
+                    const div = document.createElement('div');
+                    div.className = 'feed-item';
+                    div.style.flexWrap = "wrap";
+                    div.innerHTML = `
+                        <span class="feed-ts" style="width: 80px; flex-shrink: 0; color:#555;">[TX]</span>
+                        <span class="feed-type" style="width: 100px; flex-shrink: 0; color:#f7931a;">${btcVal} BTC</span>
+                        <span class="feed-msg" style="flex: 1; font-family:'JetBrains Mono'; font-size: 0.7rem;">ID: ${hash}</span>
+                    `;
+                    btcFeed.appendChild(div);
+                    if (btcFeed.children.length > 6) btcFeed.firstChild.remove();
+                }
+            } catch (e) { console.error(e); }
+        };
+
+    </script>
+</body>
+
+>>>>>>> 0f444ab90fae0033ab2d055c8c489656155cbe4a
+</html>

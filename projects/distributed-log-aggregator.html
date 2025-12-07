@@ -1,0 +1,322 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Log Aggregator | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; left: 30%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Distributed Log Aggregator</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [Django] [S3] [Distributed Systems]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>Problem Statement</h2>
+                    <div class="card">
+                        <p>
+                            Standard logging solutions (ELK, Splunk) can be prohibitively expensive at scale and often
+                            introduce significant latency.
+                        </p>
+                        <br>
+                        <p>
+                            The requirement was a <strong>lightweight, write-heavy system</strong> capable of ingesting
+                            50k+ events/second with strong durability guarantees and eventual consistency for read
+                            operations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Architecture</h2>
+                    <div class="card mono" style="font-size: 0.85rem; line-height: 1.4; white-space: pre-wrap;">
+                        +-------------+ +----------------+ +------------------+
+                        | Log Source | ---> | Load Balancer | ---> | Ingestion Node |
+                        +-------------+ +----------------+ +------------------+
+                        |
+                        v
+                        +------------------+
+                        | Write-Ahead Log |
+                        | (Disk) |
+                        +------------------+
+                        |
+                        v
+                        +-------------+ +----------------+ +------------------+
+                        | S3 Cluster | <--- | Async Worker | <--- | Redis Queue | +-------------+ +----------------+
+                            +------------------+ </div>
+                            <p class="dim" style="margin-top: 1rem; font-size: 0.8rem; text-align: center;">Figure 1:
+                                High-level data flow.</p>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Technical Implementation</h2>
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h3>Ingestion Layer (Django + Gunicorn)</h3>
+                    <p class="dim" style="margin-top: 1rem; margin-bottom: 1rem;">
+                        The ingestion endpoint is a stripped-down Django view that bypasses the standard middleware
+                        chain for maximum throughput. Incoming payloads are immediately serialized to a local
+                        Write-Ahead Log (WAL) on NVMe storage before acknowledgement.
+                    </p>
+
+                    <h3>Persistence & Replication</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Data is replicated to an S3-compatible object storage cluster (MinIO). Lifecycle policies
+                        transition hot logs to Glacier after 30 days.
+                    </p>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h3>Custom Async Workers</h3>
+                    <p class="dim" style="margin-top: 1rem; margin-bottom: 1rem;">
+                        Instead of Celery, I implemented a lightweight worker pool using Python's `asyncio`. These
+                        workers tail the WAL and batch records into 5MB chunks.
+                    </p>
+                    <div class="card mono"
+                        style="padding: 1rem; background: #000; border: 1px solid #333; overflow-x: auto;">
+                        class LogBatcher:
+                        async def process_queue(self):
+                        while True:
+                        batch = await self.queue.get_batch(size=5000)
+                        if batch:
+                        compressed = zlib.compress(json.dumps(batch).encode())
+                        await self.s3_client.upload(compressed)
+                        await self.wal.checkpoint(batch.last_offset)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="fade-up">Performance Benchmarks</h2>
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3 style="color: var(--accent-cyan)">55,000</h3>
+                    <p class="dim">events/sec (sustained)</p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3 style="color: var(--accent-cyan)">12ms</h3>
+                    <p class="dim">latency (p99)</p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3 style="color: var(--accent-cyan)">85%</h3>
+                    <p class="dim">compression ratio (zlib)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Log Aggregator | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; left: 30%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Distributed Log Aggregator</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [Django] [S3] [Distributed Systems]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>Problem Statement</h2>
+                    <div class="card">
+                        <p>
+                            Standard logging solutions (ELK, Splunk) can be prohibitively expensive at scale and often
+                            introduce significant latency.
+                        </p>
+                        <br>
+                        <p>
+                            The requirement was a <strong>lightweight, write-heavy system</strong> capable of ingesting
+                            50k+ events/second with strong durability guarantees and eventual consistency for read
+                            operations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Architecture</h2>
+                    <div class="card mono" style="font-size: 0.85rem; line-height: 1.4; white-space: pre-wrap;">
+                        +-------------+ +----------------+ +------------------+
+                        | Log Source | ---> | Load Balancer | ---> | Ingestion Node |
+                        +-------------+ +----------------+ +------------------+
+                        |
+                        v
+                        +------------------+
+                        | Write-Ahead Log |
+                        | (Disk) |
+                        +------------------+
+                        |
+                        v
+                        +-------------+ +----------------+ +------------------+
+                        | S3 Cluster | <--- | Async Worker | <--- | Redis Queue | +-------------+ +----------------+
+                            +------------------+ </div>
+                            <p class="dim" style="margin-top: 1rem; font-size: 0.8rem; text-align: center;">Figure 1:
+                                High-level data flow.</p>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Technical Implementation</h2>
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h3>Ingestion Layer (Django + Gunicorn)</h3>
+                    <p class="dim" style="margin-top: 1rem; margin-bottom: 1rem;">
+                        The ingestion endpoint is a stripped-down Django view that bypasses the standard middleware
+                        chain for maximum throughput. Incoming payloads are immediately serialized to a local
+                        Write-Ahead Log (WAL) on NVMe storage before acknowledgement.
+                    </p>
+
+                    <h3>Persistence & Replication</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Data is replicated to an S3-compatible object storage cluster (MinIO). Lifecycle policies
+                        transition hot logs to Glacier after 30 days.
+                    </p>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h3>Custom Async Workers</h3>
+                    <p class="dim" style="margin-top: 1rem; margin-bottom: 1rem;">
+                        Instead of Celery, I implemented a lightweight worker pool using Python's `asyncio`. These
+                        workers tail the WAL and batch records into 5MB chunks.
+                    </p>
+                    <div class="card mono"
+                        style="padding: 1rem; background: #000; border: 1px solid #333; overflow-x: auto;">
+                        class LogBatcher:
+                        async def process_queue(self):
+                        while True:
+                        batch = await self.queue.get_batch(size=5000)
+                        if batch:
+                        compressed = zlib.compress(json.dumps(batch).encode())
+                        await self.s3_client.upload(compressed)
+                        await self.wal.checkpoint(batch.last_offset)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="fade-up">Performance Benchmarks</h2>
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3 style="color: var(--accent-cyan)">55,000</h3>
+                    <p class="dim">events/sec (sustained)</p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3 style="color: var(--accent-cyan)">12ms</h3>
+                    <p class="dim">latency (p99)</p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3 style="color: var(--accent-cyan)">85%</h3>
+                    <p class="dim">compression ratio (zlib)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+>>>>>>> 0f444ab90fae0033ab2d055c8c489656155cbe4a
+</html>

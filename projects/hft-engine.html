@@ -1,0 +1,256 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HFT Engine | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../world-logs.html">World Logs</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; left: 30%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Ultra-Low Latency Trading Engine</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [C++20] [Kernel Bypass] [FPGA]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="fade-up" style="margin-bottom: 3rem;">
+                <img src="../static/img/hft_latency.png" alt="Latency Histogram"
+                    style="width: 100%; border-radius: 8px; border: 1px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            </div>
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>The Microsecond Race</h2>
+                    <div class="card">
+                        <p>
+                            In HFT, <strong>winner takes all</strong>. A delay of 50 microseconds can cost millions.
+                        </p>
+                        <br>
+                        <p>
+                            This engine achieves a <strong>wire-to-wire latency of 10µs</strong> (median) by bypassing
+                            the OS kernel (Solarflare OpenOnload), using lock-free ring buffers, and pinning threads to
+                            isolated CPU cores to prevent context switches.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Template Metaprogramming</h2>
+                    <div class="card mono" style="font-size: 0.8rem; line-height: 1.4;">
+                        template <typename OrderType>
+                            void process_order(OrderType&& order) {
+                            // Compile-time branching removal
+                            if constexpr (is_limit_v<OrderType>) {
+                                book.add(std::forward<OrderType>(order));
+                                    } else {
+                                    matcher.execute(std::forward<OrderType>(order));
+                                        }
+                                        }
+                                        // Zero virtual function overhead
+                    </div>
+                    <p class="dim" style="margin-top: 1rem; text-align: center;">Figure: Usage of 'if constexpr' for
+                        zero-cost abstraction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Key Performance Indicators</h2>
+
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>10µs Latency</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Measured tick-to-trade time. Achieved via kernel bypass and zero-copy networking.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>5M Orders/Sec</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Throughput on a single server instance using LMAX Disruptor pattern.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Zero GC</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Complete absence of garbage collection. All memory is pre-allocated at startup.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HFT Engine | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../world-logs.html">World Logs</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; left: 30%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Ultra-Low Latency Trading Engine</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [C++20] [Kernel Bypass] [FPGA]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="fade-up" style="margin-bottom: 3rem;">
+                <img src="../static/img/hft_latency.png" alt="Latency Histogram"
+                    style="width: 100%; border-radius: 8px; border: 1px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            </div>
+
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>The Microsecond Race</h2>
+                    <div class="card">
+                        <p>
+                            In HFT, <strong>winner takes all</strong>. A delay of 50 microseconds can cost millions.
+                        </p>
+                        <br>
+                        <p>
+                            This engine achieves a <strong>wire-to-wire latency of 10µs</strong> (median) by bypassing
+                            the OS kernel (Solarflare OpenOnload), using lock-free ring buffers, and pinning threads to
+                            isolated CPU cores to prevent context switches.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Template Metaprogramming</h2>
+                    <div class="card mono" style="font-size: 0.8rem; line-height: 1.4;">
+                        template <typename OrderType>
+                            void process_order(OrderType&& order) {
+                            // Compile-time branching removal
+                            if constexpr (is_limit_v<OrderType>) {
+                                book.add(std::forward<OrderType>(order));
+                                    } else {
+                                    matcher.execute(std::forward<OrderType>(order));
+                                        }
+                                        }
+                                        // Zero virtual function overhead
+                    </div>
+                    <p class="dim" style="margin-top: 1rem; text-align: center;">Figure: Usage of 'if constexpr' for
+                        zero-cost abstraction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Key Performance Indicators</h2>
+
+            <div class="grid grid-3">
+                <div class="card fade-up">
+                    <h3>10µs Latency</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Measured tick-to-trade time. Achieved via kernel bypass and zero-copy networking.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>5M Orders/Sec</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Throughput on a single server instance using LMAX Disruptor pattern.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Zero GC</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Complete absence of garbage collection. All memory is pre-allocated at startup.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+>>>>>>> 0f444ab90fae0033ab2d055c8c489656155cbe4a
+</html>

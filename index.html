@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khuzaimx | Backend Engineer</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="projects/index.html">Projects</a></li>
+                <li><a href="notes/index.html">Notes</a></li>
+                <li><a href="world-logs.html">World Logs</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <span class="hero-subtitle">Hello, I'm a</span>
+                <h1>Backend Engineer &<br>Cloud Architect</h1>
+                <p class="hero-description">
+                    I build resilient implementation of distributed systems. Specializing in Python, Django, and
+                    high-performance infrastructure.
+                </p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="projects/index.html" class="btn">View Work</a>
+                    <a href="resume.html" class="btn"
+                        style="background:transparent; border-color: rgba(255,255,255,0.3)">Resume</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="fade-up">What I Do</h2>
+            <div class="grid grid-3">
+                <div class="card fade-up" style="transition-delay: 0.1s">
+                    <h3>Backend Engineering</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Designing scalable, fault-tolerant architectures. Expert in Django, Python, and async task
+                        queues.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.2s">
+                    <h3>Cloud Infrastructure</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Infrastructure as Code (IaC). AWS/GCP multi-cloud deployments. Kubernetes and container
+                        orchestration.
+                    </p>
+                </div>
+                <div class="card fade-up" style="transition-delay: 0.3s">
+                    <h3>Networking</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Deep understanding of TCP/IP, HTTP/2, and custom application-layer protocols. Packet analysis
+                        and security.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Selected Projects</h2>
+            <div class="grid grid-2">
+                <!-- OpenDeploy (New) -->
+                <a href="projects/open-deploy.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Docker</span>
+                        <span class="tag">Wildcard DNS</span>
+                        <span class="tag">PaaS</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">OpenDeploy Platform</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Open-source Vercel clone. detailed infrastructure breakdown of containerized builds and edge
+                        routing.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Build Pipeline
+                    </div>
+                </a>
+
+                <!-- Serverless Edge Platform (New) -->
+                <a href="projects/serverless-edge.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Rust</span>
+                        <span class="tag">WASM</span>
+                        <span class="tag">Global</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">Global Serverless Edge Platform</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Distributed compute platform running on 250+ PoPs. Features CRDT state and sub-10ms cold starts.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Live Dashboard
+                    </div>
+                </a>
+
+                <!-- AI Autoscaler (New) -->
+                <a href="projects/ai-autoscaler.html" class="card fade-up"
+                    style="border-color: var(--accent-cyan); transition-delay: 0.1s">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">K8s</span>
+                        <span class="tag">ML</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">AI-Driven Autoscaler</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Predictive scaling engine using LSTM networks to provision resources 5 minutes before traffic
+                        spikes.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Model Performance
+                    </div>
+                </a>
+
+                <a href="projects/distributed-log-aggregator.html" class="card fade-up" style="transition-delay: 0.2s">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">System Design</span>
+                        <span class="tag">Django</span>
+                    </div>
+                    <h3>Distributed Log Aggregator</h3>
+                    <p class="dim">Custom async workers, S3 replication, WAL persistence. A deep dive into distributed
+                        consensus.</p>
+                    <div style="margin-top: 1rem; color: var(--accent-cyan); font-size: 0.9rem;">View Project -></div>
+                </a>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="projects/index.html" class="btn">View All Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="fade-up">Client Diagnostics</h2>
+            <div class="card fade-up" id="recon-panel"
+                style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #a1a1aa;">
+                <div
+                    style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                    <span>TARGET_SYSTEM_ANALYSIS</span>
+                    <span id="recon-ts" style="color: var(--accent-cyan)">SCANNING...</span>
+                </div>
+                <div class="grid grid-2" id="recon-grid">
+                    <!-- Data injected via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+                <a href="#">LinkedIn</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,302 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocol-Level Network Scanner | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; left: 30%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Protocol-Level Network Scanner</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [Python] [Raw Sockets] [Networking]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>Overview</h2>
+                    <div class="card">
+                        <p>
+                            A Python-based security tool designed to perform stealthy network reconnaissance.
+                        </p>
+                        <br>
+                        <p>
+                            Unlike standard tools like Nmap, this project constructs TCP/IP packets from scratch using
+                            <strong>raw sockets</strong>, allowing for granular control over flag manipulation and
+                            sequence number prediction analysis.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Core Features</h2>
+                    <div class="card">
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 1rem;">
+                                <span class="mono" style="color: var(--accent-cyan);">>> SYN Stealth Scan</span>
+                                <p class="dim">Initiates half-open connections to detect open ports without completing
+                                    the 3-way handshake.</p>
+                            </li>
+                            <li style="margin-bottom: 1rem;">
+                                <span class="mono" style="color: var(--accent-cyan);">>> XMAS Tree Scan</span>
+                                <p class="dim">Sets FIN, URG, and PSH flags to evade simple stateful firewalls.</p>
+                            </li>
+                            <li>
+                                <span class="mono" style="color: var(--accent-cyan);">>> OS Fingerprinting</span>
+                                <p class="dim">Analyzes TTL values and TCP window sizes to guess the target operating
+                                    system.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Technical Implementation</h2>
+
+            <div class="fade-up">
+                <p style="margin-bottom: 2rem;">
+                    The core engine bypasses the OS network stack for packet creation. Headers are manually packed using
+                    Python's `struct` module.
+                </p>
+                <div class="card mono"
+                    style="padding: 1.5rem; background: #000; border: 1px solid #333; overflow-x: auto; font-size: 0.85rem;">
+                    def create_tcp_header(source_ip, dest_ip, dest_port):
+                    # TCP Header Fields
+                    source = 1234 # Random source port
+                    seq = 0
+                    ack_seq = 0
+                    doff = 5
+                    # TCP Flags (SYN)
+                    fin = 0; syn = 1; rst = 0; psh = 0; ack = 0; urg = 0
+                    window = socket.htons(5840)
+                    check = 0
+                    urg_ptr = 0
+
+                    offset_res = (doff << 4) + 0 tcp_flags=fin + (syn << 1) + (rst << 2) + (psh << 3) + (ack << 4) +
+                        (urg << 5) # Pack header tcp_header=pack('!HHLLBBHHH', source, dest_port, seq, ack_seq,
+                        offset_res, tcp_flags, window, check, urg_ptr) return tcp_header </div>
+                </div>
+
+                <div class="grid grid-2" style="margin-top: 3rem;">
+                    <div class="fade-up">
+                        <h3>Challenges: Checksum</h3>
+                        <div class="card" style="margin-top: 1rem;">
+                            <p class="dim">
+                                Correctly calculating the TCP pseudo-header checksum was critical. Any error here
+                                results in the target kernel dropping the packet silently.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="fade-up" style="transition-delay: 0.1s">
+                        <h3>Challenges: Privileges</h3>
+                        <div class="card" style="margin-top: 1rem;">
+                            <p class="dim">
+                                Raw sockets require root/admin privileges. Designed a secure suid wrapper to allow the
+                                scanner process to run with minimal necessary permissions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocol-Level Network Scanner | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 2rem;">
+        <div class="hero-bg" style="top: -50%; left: 30%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <a href="index.html" class="dim mono"
+                    style="font-size: 0.9rem; margin-bottom: 1rem; display: inline-block;">
+                    << Back to Projects </a>
+                        <h1>Protocol-Level Network Scanner</h1>
+                        <p class="hero-description"
+                            style="color: var(--accent-cyan); font-family: 'JetBrains Mono'; font-size: 1rem;">
+                            [Python] [Raw Sockets] [Networking]
+                        </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2">
+                <div class="fade-up">
+                    <h2>Overview</h2>
+                    <div class="card">
+                        <p>
+                            A Python-based security tool designed to perform stealthy network reconnaissance.
+                        </p>
+                        <br>
+                        <p>
+                            Unlike standard tools like Nmap, this project constructs TCP/IP packets from scratch using
+                            <strong>raw sockets</strong>, allowing for granular control over flag manipulation and
+                            sequence number prediction analysis.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <h2>Core Features</h2>
+                    <div class="card">
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 1rem;">
+                                <span class="mono" style="color: var(--accent-cyan);">>> SYN Stealth Scan</span>
+                                <p class="dim">Initiates half-open connections to detect open ports without completing
+                                    the 3-way handshake.</p>
+                            </li>
+                            <li style="margin-bottom: 1rem;">
+                                <span class="mono" style="color: var(--accent-cyan);">>> XMAS Tree Scan</span>
+                                <p class="dim">Sets FIN, URG, and PSH flags to evade simple stateful firewalls.</p>
+                            </li>
+                            <li>
+                                <span class="mono" style="color: var(--accent-cyan);">>> OS Fingerprinting</span>
+                                <p class="dim">Analyzes TTL values and TCP window sizes to guess the target operating
+                                    system.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02)">
+        <div class="container">
+            <h2 class="fade-up">Technical Implementation</h2>
+
+            <div class="fade-up">
+                <p style="margin-bottom: 2rem;">
+                    The core engine bypasses the OS network stack for packet creation. Headers are manually packed using
+                    Python's `struct` module.
+                </p>
+                <div class="card mono"
+                    style="padding: 1.5rem; background: #000; border: 1px solid #333; overflow-x: auto; font-size: 0.85rem;">
+                    def create_tcp_header(source_ip, dest_ip, dest_port):
+                    # TCP Header Fields
+                    source = 1234 # Random source port
+                    seq = 0
+                    ack_seq = 0
+                    doff = 5
+                    # TCP Flags (SYN)
+                    fin = 0; syn = 1; rst = 0; psh = 0; ack = 0; urg = 0
+                    window = socket.htons(5840)
+                    check = 0
+                    urg_ptr = 0
+
+                    offset_res = (doff << 4) + 0 tcp_flags=fin + (syn << 1) + (rst << 2) + (psh << 3) + (ack << 4) +
+                        (urg << 5) # Pack header tcp_header=pack('!HHLLBBHHH', source, dest_port, seq, ack_seq,
+                        offset_res, tcp_flags, window, check, urg_ptr) return tcp_header </div>
+                </div>
+
+                <div class="grid grid-2" style="margin-top: 3rem;">
+                    <div class="fade-up">
+                        <h3>Challenges: Checksum</h3>
+                        <div class="card" style="margin-top: 1rem;">
+                            <p class="dim">
+                                Correctly calculating the TCP pseudo-header checksum was critical. Any error here
+                                results in the target kernel dropping the packet silently.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="fade-up" style="transition-delay: 0.1s">
+                        <h3>Challenges: Privileges</h3>
+                        <div class="card" style="margin-top: 1rem;">
+                            <p class="dim">
+                                Raw sockets require root/admin privileges. Designed a secure suid wrapper to allow the
+                                scanner process to run with minimal necessary permissions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+>>>>>>> 0f444ab90fae0033ab2d055c8c489656155cbe4a
+</html>

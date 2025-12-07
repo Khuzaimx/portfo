@@ -1,0 +1,538 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../world-logs.html">World Logs</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 4rem;">
+        <div class="hero-bg" style="top: -30%; left: -10%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <span class="hero-subtitle">/projects</span>
+                <h1>Architectural Experiments</h1>
+                <p class="hero-description">
+                    A collection of technical implementations demonstrating scalable system design and low-level
+                    engineering.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2">
+                <!-- HTTP Sniffer (New) -->
+                <a href="http-sniffer.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">C++</span>
+                        <span class="tag">Qt 6</span>
+                        <span class="tag">Libpcap</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">HTTP Packet Analyzer</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Desktop network analysis tool. Features live traffic capture, TCP reassembly, and JSON export.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Dashboard
+                    </div>
+                </a>
+
+                <!-- Webhook Relay (New) -->
+                <a href="webhook-relay.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Golang</span>
+                        <span class="tag">Redis</span>
+                        <span class="tag">Fault Tolerance</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">Webhook Relay Service</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        High-availability ingestion system for millions of webhooks. Features durable queuing,
+                        exponential backoff, and circuit breakers.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View System Architecture
+                    </div>
+                </a>
+
+                <!-- Secure PasteBin (New) -->
+                <a href="secure-pastebin.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Web Crypto</span>
+                        <span class="tag">AES-GCM</span>
+                        <span class="tag">Zero-Knowledge</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">Secure PasteBin</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        "Burn on Read" text sharing where the server never sees the key. Encryption happens entirely
+                        in-browser.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Encryption Demo
+                    </div>
+                </a>
+
+                <!-- OpenDeploy (New) -->
+                <a href="open-deploy.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Docker</span>
+                        <span class="tag">Wildcard DNS</span>
+                        <span class="tag">PaaS</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">OpenDeploy Platform</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Open-source Vercel clone. detailed infrastructure breakdown of containerized builds and edge
+                        routing.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Build Pipeline
+                    </div>
+                </a>
+
+                <!-- Serverless Edge Platform (New) -->
+                <a href="serverless-edge.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Rust</span>
+                        <span class="tag">WASM</span>
+                        <span class="tag">Global</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">Global Serverless Edge Platform</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Distributed compute platform running on 250+ PoPs. Features CRDT state and sub-10ms cold starts.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Live Dashboard
+                    </div>
+                </a>
+
+                <!-- AI Autoscaler (New) -->
+                <a href="ai-autoscaler.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">K8s</span>
+                        <span class="tag">ML</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">AI-Driven Autoscaler</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Predictive scaling engine using LSTM networks to provision resources 5 minutes before traffic
+                        spikes.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Model Performance
+                    </div>
+                </a>
+
+                <!-- HFT Engine (New) -->
+                <a href="hft-engine.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">C++20</span>
+                        <span class="tag">FPGA</span>
+                        <span class="tag">10µs</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">Ultra-Low Latency Trading Engine</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Kernel-bypass trading system handling 5M orders/sec with sub-10µs wire-to-wire latency.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Latency Histogram
+                    </div>
+                </a>
+
+                <!-- K8s Cost Optimizer (New) -->
+                <a href="k8s-cost-optimizer.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Go</span>
+                        <span class="tag">FinOps</span>
+                        <span class="tag">SaaS</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">Kubernetes Cost Optimizer</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Autonomous pod rightsizing agent that reduced infrastructure spend by $50k/month (40%).
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View ROI Dashboard
+                    </div>
+                </a>
+
+                <!-- Distributed Log Aggregator -->
+                <a href="distributed-log-aggregator.html" class="card fade-up">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Django</span>
+                        <span class="tag">S3</span>
+                        <span class="tag">Distributed Systems</span>
+                    </div>
+                    <h3>Distributed Log Aggregator</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        High-throughput log ingestion system with custom async workers and WAL persistence.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        View Architecture ->
+                    </div>
+                </a>
+
+                <!-- Network Scanner -->
+                <a href="network-scanner.html" class="card fade-up" style="transition-delay: 0.1s">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Python</span>
+                        <span class="tag">Raw Sockets</span>
+                        <span class="tag">Networking</span>
+                    </div>
+                    <h3>Protocol-Level Network Scanner</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Raw-socket implementation of TCP SYN/FIN/XMAS scans with packet crafting.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        View Source Analysis ->
+                    </div>
+                </a>
+
+                <!-- Cloud Orchestrator -->
+                <a href="cloud-orchestrator.html" class="card fade-up" style="transition-delay: 0.2s">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Terraform</span>
+                        <span class="tag">Go</span>
+                        <span class="tag">Cloud Arch</span>
+                    </div>
+                    <h3>Multi-Cloud Orchestrator</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Declarative deployment engine for AWS/GCP with self-healing capabilities.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        View System Design ->
+                    </div>
+                </a>
+
+                <!-- Data Pipeline -->
+                <a href="data-pipeline.html" class="card fade-up" style="transition-delay: 0.3s">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Redis</span>
+                        <span class="tag">Websockets</span>
+                        <span class="tag">Postgres</span>
+                    </div>
+                    <h3>Real-Time Data Pipeline</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Websocket ingestion to OLAP views via Redis Streams and Postgres.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        View Pipeline ->
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Khuzaimx</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">Khuzaimx<span style="color:var(--accent-cyan)">.</span></a>
+            <ul class="nav-links desktop-only">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Projects</a></li>
+                <li><a href="../notes/index.html">Notes</a></li>
+                <li><a href="../world-logs.html">World Logs</a></li>
+                <li><a href="../resume.html">Resume</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 4rem;">
+        <div class="hero-bg" style="top: -30%; left: -10%;"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <span class="hero-subtitle">/projects</span>
+                <h1>Architectural Experiments</h1>
+                <p class="hero-description">
+                    A collection of technical implementations demonstrating scalable system design and low-level
+                    engineering.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2">
+                <!-- HTTP Sniffer (New) -->
+                <a href="http-sniffer.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">C++</span>
+                        <span class="tag">Qt 6</span>
+                        <span class="tag">Libpcap</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">HTTP Packet Analyzer</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Desktop network analysis tool. Features live traffic capture, TCP reassembly, and JSON export.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Dashboard
+                    </div>
+                </a>
+
+                <!-- Webhook Relay (New) -->
+                <a href="webhook-relay.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Golang</span>
+                        <span class="tag">Redis</span>
+                        <span class="tag">Fault Tolerance</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">Webhook Relay Service</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        High-availability ingestion system for millions of webhooks. Features durable queuing,
+                        exponential backoff, and circuit breakers.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View System Architecture
+                    </div>
+                </a>
+
+                <!-- Secure PasteBin (New) -->
+                <a href="secure-pastebin.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Web Crypto</span>
+                        <span class="tag">AES-GCM</span>
+                        <span class="tag">Zero-Knowledge</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">Secure PasteBin</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        "Burn on Read" text sharing where the server never sees the key. Encryption happens entirely
+                        in-browser.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Encryption Demo
+                    </div>
+                </a>
+
+                <!-- OpenDeploy (New) -->
+                <a href="open-deploy.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Docker</span>
+                        <span class="tag">Wildcard DNS</span>
+                        <span class="tag">PaaS</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">OpenDeploy Platform</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Open-source Vercel clone. detailed infrastructure breakdown of containerized builds and edge
+                        routing.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Build Pipeline
+                    </div>
+                </a>
+
+                <!-- Serverless Edge Platform (New) -->
+                <a href="serverless-edge.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Rust</span>
+                        <span class="tag">WASM</span>
+                        <span class="tag">Global</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">Global Serverless Edge Platform</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Distributed compute platform running on 250+ PoPs. Features CRDT state and sub-10ms cold starts.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Live Dashboard
+                    </div>
+                </a>
+
+                <!-- AI Autoscaler (New) -->
+                <a href="ai-autoscaler.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">K8s</span>
+                        <span class="tag">ML</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">AI-Driven Autoscaler</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Predictive scaling engine using LSTM networks to provision resources 5 minutes before traffic
+                        spikes.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Model Performance
+                    </div>
+                </a>
+
+                <!-- HFT Engine (New) -->
+                <a href="hft-engine.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">C++20</span>
+                        <span class="tag">FPGA</span>
+                        <span class="tag">10µs</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">Ultra-Low Latency Trading Engine</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Kernel-bypass trading system handling 5M orders/sec with sub-10µs wire-to-wire latency.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View Latency Histogram
+                    </div>
+                </a>
+
+                <!-- K8s Cost Optimizer (New) -->
+                <a href="k8s-cost-optimizer.html" class="card fade-up" style="border-color: var(--accent-cyan);">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Go</span>
+                        <span class="tag">FinOps</span>
+                        <span class="tag">SaaS</span>
+                    </div>
+                    <h3 style="color: var(--accent-cyan)">Kubernetes Cost Optimizer</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Autonomous pod rightsizing agent that reduced infrastructure spend by $50k/month (40%).
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        >> View ROI Dashboard
+                    </div>
+                </a>
+
+                <!-- Distributed Log Aggregator -->
+                <a href="distributed-log-aggregator.html" class="card fade-up">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Django</span>
+                        <span class="tag">S3</span>
+                        <span class="tag">Distributed Systems</span>
+                    </div>
+                    <h3>Distributed Log Aggregator</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        High-throughput log ingestion system with custom async workers and WAL persistence.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        View Architecture ->
+                    </div>
+                </a>
+
+                <!-- Network Scanner -->
+                <a href="network-scanner.html" class="card fade-up" style="transition-delay: 0.1s">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Python</span>
+                        <span class="tag">Raw Sockets</span>
+                        <span class="tag">Networking</span>
+                    </div>
+                    <h3>Protocol-Level Network Scanner</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Raw-socket implementation of TCP SYN/FIN/XMAS scans with packet crafting.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        View Source Analysis ->
+                    </div>
+                </a>
+
+                <!-- Cloud Orchestrator -->
+                <a href="cloud-orchestrator.html" class="card fade-up" style="transition-delay: 0.2s">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Terraform</span>
+                        <span class="tag">Go</span>
+                        <span class="tag">Cloud Arch</span>
+                    </div>
+                    <h3>Multi-Cloud Orchestrator</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Declarative deployment engine for AWS/GCP with self-healing capabilities.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        View System Design ->
+                    </div>
+                </a>
+
+                <!-- Data Pipeline -->
+                <a href="data-pipeline.html" class="card fade-up" style="transition-delay: 0.3s">
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">Redis</span>
+                        <span class="tag">Websockets</span>
+                        <span class="tag">Postgres</span>
+                    </div>
+                    <h3>Real-Time Data Pipeline</h3>
+                    <p class="dim" style="margin-top: 1rem;">
+                        Websocket ingestion to OLAP views via Redis Streams and Postgres.
+                    </p>
+                    <div
+                        style="margin-top: 1.5rem; color: var(--accent-cyan); font-size: 0.9rem; font-family: 'JetBrains Mono';">
+                        View Pipeline ->
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://github.com/khuzaimx" target="_blank">GitHub</a>
+                <a href="mailto:hello@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Khuzaimx. Built with pure engineering.</p>
+        </div>
+    </footer>
+
+</body>
+
+>>>>>>> 0f444ab90fae0033ab2d055c8c489656155cbe4a
+</html>
